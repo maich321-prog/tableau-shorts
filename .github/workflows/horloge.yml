@@ -1,7 +1,7 @@
 name: Horloge
 
 # Les horaires "schedule" de GitHub sont souvent sautés. Cette horloge tourne ~5h45,
-# lance le tableau à chaque h00 / h30 et les réponses à 12h, 14h, 22h (heure belge),
+# lance le tableau à chaque h00 / h30 et les réponses à 10h et 17h (heure belge, Moha 30/11),
 # puis se relance elle-même. Le "schedule" ci-dessous sert seulement de secours.
 on:
   workflow_dispatch:
@@ -36,7 +36,7 @@ jobs:
             echo "$(TZ=Europe/Brussels date '+%d/%m %Hh%M') : tableau"
             gh workflow run tableau.yml || true
             hm=$(TZ=Europe/Brussels date +%H%M)
-            case "$hm" in 1200|1201|1400|1401|2200|2201)
+            case "$hm" in 1000|1001|1700|1701)
               echo "reponses"; gh workflow run reponses.yml || true ;;
             esac
           done

@@ -1,9 +1,9 @@
 name: Reponses aux commentaires
 
-# 12h, 14h et 22h heure belge. GitHub ne connaît que l'heure UTC :
+# 10h et 17h heure belge (Moha, 30/11). GitHub ne connaît que l'heure UTC :
 # on programme les heures d'hiver ET d'été, et le script ne garde que la bonne.
 on:
-  workflow_dispatch:  # lancé par horloge.yml à 12h, 14h, 22h heure belge
+  workflow_dispatch:  # lancé par horloge.yml à 10h et 17h heure belge
 
 permissions:
   contents: read
@@ -16,12 +16,12 @@ jobs:
   repondre:
     runs-on: ubuntu-latest
     steps:
-      - name: Bonne heure ? (12h, 14h, 22h a Bruxelles)
+      - name: Bonne heure ? (10h, 17h a Bruxelles)
         id: heure
         run: |
           H=$(TZ=Europe/Brussels date +%H)
           echo "Heure a Bruxelles : $H"
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$H" = "12" ] || [ "$H" = "14" ] || [ "$H" = "22" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$H" = "10" ] || [ "$H" = "17" ]; then
             echo "go=1" >> "$GITHUB_OUTPUT"
           fi
 
