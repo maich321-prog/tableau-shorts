@@ -1,4 +1,4 @@
-"""Vue « chaîne » du tableau de bord (dessin de Moha, 29/11/2026).
+﻿"""Vue « chaîne » du tableau de bord (dessin de Moha, 29/11/2026).
 
 Clic sur le nom d'une chaîne (« Objectif de vues par chaîne » ou en-tête de colonne) → une page s'ouvre par-dessus :
 - le NOM de la chaîne en grand ;
@@ -49,8 +49,8 @@ CSS = """
 .eps{display:flex;gap:16px;align-items:flex-end;overflow-x:auto;padding:8px 4px 18px}
 .ep{flex:none;width:200px;background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .15s}
 .ep:hover{transform:translateY(-4px)}
-.ep.last{width:250px}
-.ep.top{border-color:#f5c542;box-shadow:0 0 0 2px #f5c54255,0 0 26px #f5c54255}
+.ep.ep-last{width:250px}
+.ep.ep-top{border-color:#f5c542;box-shadow:0 0 0 2px #f5c54255,0 0 26px #f5c54255}
 .ep .th{aspect-ratio:9/12;background:#0f1320 center/cover no-repeat;position:relative}
 .ep .badge{position:absolute;top:8px;left:8px;font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;background:#0b0d12cc}
 .ep .badge.gold{background:#f5c542;color:#1a1300}
@@ -62,7 +62,7 @@ CSS = """
 .ep .st div{background:var(--card2);border-radius:9px;padding:6px 8px}
 .ep .st span{display:block;font-size:11px;color:var(--mut)}
 .ep .st b{font-size:16px}
-.ep.last .st b{font-size:19px}
+.ep.ep-last .st b{font-size:19px}
 """
 
 JS = r"""
@@ -77,7 +77,7 @@ function open(k){
   const c = CH[k]; if (!c) return;
   const logo = (document.querySelector(`[data-logo="${k}"]`) || {}).src || "";
   const cards = c.eps.map((e,i) => {
-    const pub = e.p === "public", cls = ["ep", e.id === c.last ? "last" : "", e.id === c.top ? "top" : ""].join(" ");
+    const pub = e.p === "public", cls = ["ep", e.id === c.last ? "ep-last" : "", e.id === c.top ? "ep-top" : ""].join(" ");
     const lab = e.day ? "Jour " + e.day : "Ép. " + (i+1);
     return `<a class="${cls}" href="https://youtube.com/shorts/${e.id}" target="_blank">
       <div class="th" style="background-image:url(https://i.ytimg.com/vi/${e.id}/hqdefault.jpg)">
