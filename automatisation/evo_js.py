@@ -1,4 +1,4 @@
-"""Graphiques d'évolution (JS dans la page).
+﻿"""Graphiques d'évolution (JS dans la page).
 - « Normal » (par défaut) : du premier au dernier point, valeurs totales, zoom sur la courbe.
 - 12h / 1j / 7j / 15j / 30j : axe gradué fixe, courbe = gain depuis le début de la période.
 Chaque graphique a sa propre échelle (graduations « rondes » adaptées : vues, abonnés, likes, commentaires).
@@ -9,8 +9,9 @@ EVO_JS = r"""
 (function(){
 const H = JSON.parse(document.getElementById('hist-data').textContent); // [[t_ms, vues, abonnés, likes, coms], ...]
 const M = [["Vues",1],["Abonnés",2],["J'aime",3],["Commentaires",4]];
-const LP = JSON.parse((document.getElementById('last-pub') || {}).textContent || "0"); // dernière mise en ligne (ms)
-const R = {"normal":"depuis le début","pub":"depuis la dernière publication","12h":"12 h","1j":"1 jour","7j":"7 jours","15j":"15 jours","30j":"30 jours"};
+// « Depuis dernière publi » = depuis la sortie de 18h (heure de référence de toutes les chaînes), pas le dernier clip publié
+const LP = (() => { const n = new Date(), d = new Date(n); d.setHours(18,0,0,0); if (n < d) d.setDate(d.getDate()-1); return d.getTime(); })();
+const R = {"normal":"depuis le début","pub":"depuis 18h","12h":"12 h","1j":"1 jour","7j":"7 jours","15j":"15 jours","30j":"30 jours"};
 let cur = "normal";
 try { const s = localStorage.getItem("evo-range2"); if (R[s]) cur = s; } catch(e) {}
 const fmt = n => Math.round(n).toLocaleString("fr-FR");
@@ -52,7 +53,7 @@ function draw(){
   const [s,e,step,unit,auto] = bounds(cur), S = s.getTime(), E = e.getTime();
   const W=600, Hh=200, L=46, Rm=14, T=12, B=26, now = Date.now();
   document.querySelectorAll(".rg button").forEach(b => b.classList.toggle("on", b.dataset.r===cur));
-  const from = auto ? "le début du suivi" : cur==="pub" ? "la dernière publication (" + pad(s.getDate())+"/"+pad(s.getMonth()+1)+" "+pad(s.getHours())+"h"+pad(s.getMinutes())+")" : unit==="h" ? (s.getHours()===0 ? "minuit" : "midi") : "le " + pad(s.getDate())+"/"+pad(s.getMonth()+1);
+  const from = auto ? "le début du suivi" : cur==="pub" ? "la publication de 18h (" + pad(s.getDate())+"/"+pad(s.getMonth()+1)+")" : unit==="h" ? (s.getHours()===0 ? "minuit" : "midi") : "le " + pad(s.getDate())+"/"+pad(s.getMonth()+1);
   document.getElementById("evo-sub").textContent = (auto ? "Totaux, " : "Gagné depuis " + from + " · ") + "période : " + R[cur];
   let html = "";
   for (const [lab, k] of M) {
