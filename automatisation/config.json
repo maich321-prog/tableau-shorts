@@ -47,6 +47,12 @@
       "handle": "@IslandOfOneTV",
       "id": "UCTZf6PCiy9_DnzcsHAiECiA",
       "folder": "videos/ile"
+    },
+    "slices": {
+      "name": "Ten Thousand Slices",
+      "handle": "@TenThousandSlices",
+      "id": "UCDOznYF40GmGc5HtuJGaocw",
+      "folder": "videos/slices"
     }
   },
   "upload_defaults": {
