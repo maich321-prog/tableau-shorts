@@ -41,6 +41,12 @@
       "handle": "@StraightTalkCutsTV",
       "id": "UCfO8xblNDqWFqQ7D-8zC-GA",
       "folder": "videos/clipping"
+    },
+    "ile": {
+      "name": "Island Of One",
+      "handle": "@IslandOfOneTV",
+      "id": "UCTZf6PCiy9_DnzcsHAiECiA",
+      "folder": "videos/ile"
     }
   },
   "upload_defaults": {
