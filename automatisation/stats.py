@@ -363,7 +363,7 @@ h3{{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:var(--mut)}
 .rg{{display:flex;gap:6px;flex-wrap:wrap}} .rg button{{background:#0f1320;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}} .rg button.on{{background:#fff;color:#0b0d12;border-color:#fff}}
 .ch-x{{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:4px}}
 @media(max-width:760px){{.charts{{grid-template-columns:1fr}}}}
-{chaine_vue.CSS.replace('{', '{{').replace('}', '}}')}
+{chaine_vue.CSS}
 @media(max-width:1200px){{.cols{{grid-template-columns:repeat(2,1fr)}}}}
 @media(max-width:760px){{.cols,.total{{grid-template-columns:1fr}} .kpis{{grid-template-columns:1fr 1fr}} .kpis .hero{{grid-column:span 2}} .sh{{grid-template-columns:110px 1fr 56px}}}}
 </style></head><body><div class="wrap">
