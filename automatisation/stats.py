@@ -1,4 +1,4 @@
-"""Tableau de bord de toutes les chaînes → Tableau-de-bord.html (à la racine du projet).
+﻿"""Tableau de bord de toutes les chaînes → Tableau-de-bord.html (à la racine du projet).
 
 Usage : python stats.py          (lit l'API, écrit la page, l'ouvre)
         python stats.py --no-open
@@ -281,6 +281,13 @@ def column(d):
 </section>"""
 
 
+def last_pub_ms(data):
+    """Heure (ms) de la dernière mise en ligne publique, toutes chaînes confondues (0 si aucune)."""
+    ts = [dt.datetime.fromisoformat(v["published"].replace("Z", "+00:00")).timestamp()
+          for d in data for v in d["videos"] if v["privacy"] == "public" and v.get("published")]
+    return int(max(ts) * 1000) if ts else 0
+
+
 def page(data, hist=None):
     T = {k: sum(d[k] for d in data) for k in ("subs", "views", "likes", "comments", "public", "scheduled")}
     share = "".join(
@@ -369,9 +376,9 @@ h3{{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:var(--mut)}
     <div class="muted" style="margin-top:14px">{T['public']} Shorts en ligne{f" · {T['scheduled']} programmés" if T['scheduled'] else ''}</div></div>
 </div>
 <div class="evo"><div class="evo-h"><div><h2>Évolution · total des {len(data)} chaînes</h2><div class="leg" id="evo-sub"></div></div>
-<div class="rg">{''.join(f'<button data-r="{r}">{"Normal" if r == "normal" else r}</button>' for r in ("normal", "12h", "1j", "7j", "15j", "30j"))}</div></div>
+<div class="rg">{''.join(f'<button data-r="{r}">{ {"normal": "Normal", "pub": "Depuis dernière publi"}.get(r, r)}</button>' for r in ("normal", "pub", "12h", "1j", "7j", "15j", "30j"))}</div></div>
 <div class="charts" id="charts"></div></div>
-<script type="application/json" id="hist-data">{hist_json(hist)}</script>{EVO_JS}
+<script type="application/json" id="hist-data">{hist_json(hist)}</script><script type="application/json" id="last-pub">{last_pub_ms(data)}</script>{EVO_JS}
 <div class="cols">{''.join(column(d) for d in data)}{''.join(pending_column(k, ch) for k, ch in PENDING)}</div>
 </div></body></html>"""
 

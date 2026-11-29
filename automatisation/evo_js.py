@@ -9,7 +9,8 @@ EVO_JS = r"""
 (function(){
 const H = JSON.parse(document.getElementById('hist-data').textContent); // [[t_ms, vues, abonnés, likes, coms], ...]
 const M = [["Vues",1],["Abonnés",2],["J'aime",3],["Commentaires",4]];
-const R = {"normal":"depuis le début","12h":"12 h","1j":"1 jour","7j":"7 jours","15j":"15 jours","30j":"30 jours"};
+const LP = JSON.parse((document.getElementById('last-pub') || {}).textContent || "0"); // dernière mise en ligne (ms)
+const R = {"normal":"depuis le début","pub":"depuis la dernière publication","12h":"12 h","1j":"1 jour","7j":"7 jours","15j":"15 jours","30j":"30 jours"};
 let cur = "normal";
 try { const s = localStorage.getItem("evo-range2"); if (R[s]) cur = s; } catch(e) {}
 const fmt = n => Math.round(n).toLocaleString("fr-FR");
@@ -25,6 +26,10 @@ function bounds(r){
     const S = H.length ? H[0][0] : now.getTime() - 3600e3, E = Math.max(H.length ? H[H.length-1][0] : now.getTime(), S + 3600e3);
     const span = (E - S) / 3600e3;
     return [new Date(S), new Date(E), span <= 36 ? Math.max(1, Math.ceil(span/6)) : Math.max(1, Math.ceil(span/24/6)), span <= 36 ? "h" : "d", true];
+  }
+  if (r === "pub") { // de la dernière mise en ligne jusqu'à maintenant
+    const S = LP || now.getTime() - 3600e3, E = Math.max(now.getTime(), S + 3600e3), span = (E - S) / 3600e3;
+    return [new Date(S), new Date(E), span <= 36 ? Math.max(1, Math.ceil(span/6)) : Math.max(1, Math.ceil(span/24/6)), span <= 36 ? "h" : "d", false];
   }
   if (r === "12h") { const s = new Date(d0); if (now.getHours() >= 12) s.setHours(12); const e = new Date(s); e.setHours(s.getHours()+12); return [s,e,2,"h",false]; }
   if (r === "1j") { const e = new Date(d0); e.setDate(e.getDate()+1); return [d0,e,3,"h",false]; }
@@ -47,7 +52,7 @@ function draw(){
   const [s,e,step,unit,auto] = bounds(cur), S = s.getTime(), E = e.getTime();
   const W=600, Hh=200, L=46, Rm=14, T=12, B=26, now = Date.now();
   document.querySelectorAll(".rg button").forEach(b => b.classList.toggle("on", b.dataset.r===cur));
-  const from = auto ? "le début du suivi" : unit==="h" ? (s.getHours()===0 ? "minuit" : "midi") : "le " + pad(s.getDate())+"/"+pad(s.getMonth()+1);
+  const from = auto ? "le début du suivi" : cur==="pub" ? "la dernière publication (" + pad(s.getDate())+"/"+pad(s.getMonth()+1)+" "+pad(s.getHours())+"h"+pad(s.getMinutes())+")" : unit==="h" ? (s.getHours()===0 ? "minuit" : "midi") : "le " + pad(s.getDate())+"/"+pad(s.getMonth()+1);
   document.getElementById("evo-sub").textContent = (auto ? "Totaux, " : "Gagné depuis " + from + " · ") + "période : " + R[cur];
   let html = "";
   for (const [lab, k] of M) {
