@@ -17,6 +17,7 @@ from common import HERE, ROOT, TOKENS, get_service, load_config
 from logic import tally
 from votes import fetch_comments
 from evo_js import EVO_JS
+import chaine_vue
 
 LOOK = {
     "malik": {"c": "#ff7a1a", "c2": "#e63946", "logo": "chaines/fight-for-mama/logo.png", "days": 30},
@@ -264,8 +265,8 @@ def column(d):
     src = "data:image/png;base64," + base64.b64encode(logo.read_bytes()).decode() if logo.exists() else ""
     return f"""<section class="col" style="--c:{lk['c']};--c2:{lk['c2']}">
   <header>
-    <img src="{src}" alt="">
-    <div><h2>{e(d['name'])}</h2><a href="https://youtube.com/{e(d['handle'])}" target="_blank">{e(d['handle'])}</a></div>
+    <img src="{src}" alt="" data-logo="{d['key']}">
+    <div><h2><button class="shn" type="button" data-ch="{d['key']}">{e(d['name'])}</button></h2><a href="https://youtube.com/{e(d['handle'])}" target="_blank">{e(d['handle'])}</a></div>
   </header>
   <div class="big"><span>Abonnés</span><b>{n(d['subs'])}</b></div>
   <div class="tiles">
@@ -292,7 +293,7 @@ def last_pub_ms(data):
 def page(data, hist=None):
     T = {k: sum(d[k] for d in data) for k in ("subs", "views", "likes", "comments", "public", "scheduled")}
     share = "".join(
-        f'<div class="sh"><span>{e(d["name"])}</span><div class="bar thin"><i style="width:{min(100, 100*d["views"]/goal(d["views"])):.1f}%;background:{LOOK[d["key"]]["c"]}"></i></div><b>{n(d["views"])} <small>/ {n(goal(d["views"]))}</small></b></div>'
+        f'<div class="sh"><span><button class="shn" type="button" data-ch="{d["key"]}">{e(d["name"])}</button></span><div class="bar thin"><i style="width:{min(100, 100*d["views"]/goal(d["views"])):.1f}%;background:{LOOK[d["key"]]["c"]}"></i></div><b>{n(d["views"])} <small>/ {n(goal(d["views"]))}</small></b></div>'
         for d in data)
     now = dt.datetime.now(BXL)
     if "--out" in sys.argv:  # en ligne : GitHub démarre avec quelques minutes de retard → on affiche le créneau (h00 / h30)
@@ -362,6 +363,7 @@ h3{{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:var(--mut)}
 .rg{{display:flex;gap:6px;flex-wrap:wrap}} .rg button{{background:#0f1320;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}} .rg button.on{{background:#fff;color:#0b0d12;border-color:#fff}}
 .ch-x{{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:4px}}
 @media(max-width:760px){{.charts{{grid-template-columns:1fr}}}}
+{chaine_vue.CSS.replace('{', '{{').replace('}', '}}')}
 @media(max-width:1200px){{.cols{{grid-template-columns:repeat(2,1fr)}}}}
 @media(max-width:760px){{.cols,.total{{grid-template-columns:1fr}} .kpis{{grid-template-columns:1fr 1fr}} .kpis .hero{{grid-column:span 2}} .sh{{grid-template-columns:110px 1fr 56px}}}}
 </style></head><body><div class="wrap">
@@ -381,6 +383,8 @@ h3{{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:var(--mut)}
 <div class="charts" id="charts"></div></div>
 <script type="application/json" id="hist-data">{hist_json(hist)}</script><script type="application/json" id="last-pub">{last_pub_ms(data)}</script>{EVO_JS}
 <div class="cols">{''.join(column(d) for d in data)}{''.join(pending_column(k, ch) for k, ch in PENDING)}</div>
+<div id="chv" class="chv" role="dialog" aria-modal="true" aria-label="Détail de la chaîne"></div>
+<script type="application/json" id="ch-data">{chaine_vue.data_json(data, LOOK)}</script>{chaine_vue.JS}
 </div></body></html>"""
 
 
