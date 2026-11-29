@@ -9,9 +9,9 @@ EVO_JS = r"""
 (function(){
 const H = JSON.parse(document.getElementById('hist-data').textContent); // [[t_ms, vues, abonnés, likes, coms], ...]
 const M = [["Vues",1],["Abonnés",2],["J'aime",3],["Commentaires",4]];
-// « Depuis dernière publi » = depuis la sortie de 18h (heure de référence de toutes les chaînes), pas le dernier clip publié
-const LP = (() => { const n = new Date(), d = new Date(n); d.setHours(18,0,0,0); if (n < d) d.setDate(d.getDate()-1); return d.getTime(); })();
-const R = {"normal":"depuis le début","pub":"depuis 18h","12h":"12 h","1j":"1 jour","7j":"7 jours","15j":"15 jours","30j":"30 jours"};
+// « Depuis dernière publi » = depuis la sortie de 20h (heure de référence de toutes les chaînes), pas le dernier clip publié
+const LP = (() => { const n = new Date(), d = new Date(n); d.setHours(20,0,0,0); if (n < d) d.setDate(d.getDate()-1); return d.getTime(); })();
+const R = {"normal":"depuis le début","pub":"depuis 20h","12h":"12 h","1j":"1 jour","7j":"7 jours","15j":"15 jours","30j":"30 jours"};
 let cur = "normal";
 try { const s = localStorage.getItem("evo-range2"); if (R[s]) cur = s; } catch(e) {}
 const fmt = n => Math.round(n).toLocaleString("fr-FR");
@@ -53,7 +53,7 @@ function draw(){
   const [s,e,step,unit,auto] = bounds(cur), S = s.getTime(), E = e.getTime();
   const W=600, Hh=200, L=46, Rm=14, T=12, B=26, now = Date.now();
   document.querySelectorAll(".rg button").forEach(b => b.classList.toggle("on", b.dataset.r===cur));
-  const from = auto ? "le début du suivi" : cur==="pub" ? "la publication de 18h (" + pad(s.getDate())+"/"+pad(s.getMonth()+1)+")" : unit==="h" ? (s.getHours()===0 ? "minuit" : "midi") : "le " + pad(s.getDate())+"/"+pad(s.getMonth()+1);
+  const from = auto ? "le début du suivi" : cur==="pub" ? "la publication de 20h (" + pad(s.getDate())+"/"+pad(s.getMonth()+1)+")" : unit==="h" ? (s.getHours()===0 ? "minuit" : "midi") : "le " + pad(s.getDate())+"/"+pad(s.getMonth()+1);
   document.getElementById("evo-sub").textContent = (auto ? "Totaux, " : "Gagné depuis " + from + " · ") + "période : " + R[cur];
   let html = "";
   for (const [lab, k] of M) {
