@@ -38,7 +38,7 @@ CSS = """
 .shn{all:unset;cursor:pointer;color:var(--txt);border-bottom:1px dashed #ffffff40}
 .shn:hover,.shn:focus-visible{color:#fff;border-bottom-color:#fff}
 .col header h2 .shn{border-bottom:none}
-.chv{position:fixed;inset:0;z-index:50;background:#06080dee;backdrop-filter:blur(6px);overflow:auto;padding:34px 22px 60px;display:none}
+.chv{position:fixed;inset:0;z-index:50;background:#06080d;overflow:auto;overscroll-behavior:contain;padding:34px 22px 60px;display:none}
 .chv.on{display:block}
 .chv-in{max-width:1500px;margin:auto}
 .chv-top{display:flex;align-items:center;gap:16px;margin-bottom:6px}
@@ -46,10 +46,10 @@ CSS = """
 .chv h2{font-size:40px;font-weight:800;letter-spacing:-1px}
 .chv-sub{color:var(--mut);font-size:14px;margin-bottom:26px}
 .chv-x{margin-left:auto;background:#141821;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:8px 14px;font:600 14px Inter,system-ui;cursor:pointer}
-.eps{display:flex;gap:16px;align-items:flex-end;overflow-x:auto;padding:8px 4px 18px}
-.ep{flex:none;width:200px;background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .15s}
-.ep:hover{transform:translateY(-4px)}
-.ep.ep-last{width:250px}
+.eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;align-items:start;padding:8px 4px 18px}
+.ep{background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden;color:inherit;text-decoration:none;transition:border-color .15s}
+.ep:hover{border-color:var(--c)}
+.ep.ep-last{outline:2px solid var(--c);outline-offset:2px}
 .ep.ep-top{border-color:#f5c542;box-shadow:0 0 0 2px #f5c54255,0 0 26px #f5c54255}
 .ep .th{aspect-ratio:9/12;background:#0f1320 center/cover no-repeat;position:relative}
 .ep .badge{position:absolute;top:8px;left:8px;font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;background:#0b0d12cc}
@@ -80,7 +80,7 @@ function open(k){
     const pub = e.p === "public", cls = ["ep", e.id === c.last ? "ep-last" : "", e.id === c.top ? "ep-top" : ""].join(" ");
     const lab = e.day ? "Jour " + e.day : "Ép. " + (i+1);
     return `<a class="${cls}" href="https://youtube.com/shorts/${e.id}" target="_blank">
-      <div class="th" style="background-image:url(https://i.ytimg.com/vi/${e.id}/hqdefault.jpg)">
+      <div class="th"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/${e.id}/hqdefault.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block">
         <span class="badge${e.id === c.top ? " gold" : ""}">${e.id === c.top ? "🏆 " : ""}${lab}</span>
         ${e.id === c.last ? '<span class="badge new">Dernier</span>' : ""}</div>
       <div class="bd"><div class="tt">${esc(e.t)}</div>
@@ -95,7 +95,6 @@ function open(k){
     <div class="eps">${cards || '<div class="muted">Aucun Short pour l’instant.</div>'}</div></div>`;
   box.classList.add("on"); document.body.style.overflow = "hidden";
   box.querySelector(".chv-x").onclick = close;
-  const e = box.querySelector(".eps"); e.scrollLeft = e.scrollWidth;
   history.replaceState(null, "", "#" + k);
 }
 function close(){ box.classList.remove("on"); document.body.style.overflow = ""; history.replaceState(null, "", location.pathname); }
