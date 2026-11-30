@@ -54,11 +54,7 @@ e = html.escape
 
 def n(x):
     x = int(x or 0)
-    if x >= 1_000_000:
-        return f"{x/1_000_000:.1f}".rstrip("0").rstrip(".") + " M"
-    if x >= 10_000:
-        return f"{x/1000:.1f}".rstrip("0").rstrip(".") + " k"
-    return f"{x:,}".replace(",", " ")
+    return f"{x:,}".replace(",", " ")  # nombre complet, jamais « k »/« M » (Moha, 30/11)
 
 
 def local(iso):
