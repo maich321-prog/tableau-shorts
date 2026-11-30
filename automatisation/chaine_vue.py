@@ -18,7 +18,8 @@ def score(v):
 def data_json(data, look):
     out = {}
     for d in data:
-        vids = sorted(d["videos"], key=lambda v: v["publishAt"] or v["published"])  # ép. 1 → dernier
+        vids = sorted([v for v in d["videos"] if v["privacy"] == "public" or v["publishAt"]],  # on cache les vidéos privées non programmées
+                      key=lambda v: v["publishAt"] or v["published"])  # ép. 1 → dernier
         pub = [v for v in vids if v["privacy"] == "public"]
         top = max(pub, key=score)["id"] if pub and max(score(v) for v in pub) > 0 else None
         last = pub[-1]["id"] if pub else None
