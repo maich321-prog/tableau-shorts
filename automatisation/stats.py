@@ -29,6 +29,11 @@ LOOK = {
     "ile": {"c": "#0ea5e9", "c2": "#f59e0b", "logo": "chaines/island-of-one/logo.png", "days": 0, "count": "Habitants"},
     "slices": {"c": "#84cc16", "c2": "#1f2937", "logo": "chaines/ten-thousand-slices/logo.png", "days": 0, "count": "Coupes"},
     "clipping": {"c": "#ef4444", "c2": "#111827", "logo": "chaines/straight-talk-cuts/logo.png", "days": 0, "count": "Clips en ligne"},
+    "sport": {"c": "#22c55e", "c2": "#14532d", "logo": "chaines/game-time-cuts/logo.png", "days": 0, "count": "Clips en ligne"},
+    "tech": {"c": "#06b6d4", "c2": "#164e63", "logo": "chaines/app-lab-clips/logo.png", "days": 0, "count": "Clips en ligne"},
+    "discipline": {"c": "#f97316", "c2": "#7c2d12", "logo": "chaines/daily-discipline-cuts/logo.png", "days": 0, "count": "Clips en ligne"},
+    "ecran": {"c": "#a855f7", "c2": "#3b0764", "logo": "chaines/big-screen-cuts/logo.png", "days": 0, "count": "Clips en ligne"},
+    "createurs": {"c": "#eab308", "c2": "#713f12", "logo": "chaines/creator-story-cuts/logo.png", "days": 0, "count": "Clips en ligne"},
 }
 PENDING = []  # chaînes de config.json pas encore autorisées (pas de jeton) : carte « bientôt »
 
@@ -42,7 +47,7 @@ def pending_column(key, ch):
   <div class="big"><span>Statut</span><b style="font-size:20px">🚧 Bientôt</b></div>
   <div class="prog"><div class="ph"><span>Chaîne YouTube</span><b>à créer puis autoriser</b></div></div>
 </section>"""
-NO_VOTE = {"villes", "explications", "clipping", "gorilles", "ile", "slices"}
+NO_VOTE = {"villes", "explications", "clipping", "gorilles", "ile", "slices", "sport", "tech", "discipline", "ecran", "createurs"}
 BXL = ZoneInfo("Europe/Brussels")
 e = html.escape
 

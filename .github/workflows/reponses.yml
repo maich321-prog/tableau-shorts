@@ -49,6 +49,11 @@ jobs:
           TOKEN_ILE: ${{ secrets.TOKEN_ILE }}
           TOKEN_SLICES: ${{ secrets.TOKEN_SLICES }}
           TOKEN_CLIPPING: ${{ secrets.TOKEN_CLIPPING }}
+          TOKEN_SPORT: ${{ secrets.TOKEN_SPORT }}
+          TOKEN_TECH: ${{ secrets.TOKEN_TECH }}
+          TOKEN_DISCIPLINE: ${{ secrets.TOKEN_DISCIPLINE }}
+          TOKEN_ECRAN: ${{ secrets.TOKEN_ECRAN }}
+          TOKEN_CREATEURS: ${{ secrets.TOKEN_CREATEURS }}
         run: |
           mkdir -p automatisation/tokens
           printf '%s' "$TOKEN_MALIK"  > automatisation/tokens/token-malik.json
@@ -60,6 +65,11 @@ jobs:
           [ -n "$TOKEN_ILE" ] && printf '%s' "$TOKEN_ILE" > automatisation/tokens/token-ile.json || true
           [ -n "$TOKEN_SLICES" ] && printf '%s' "$TOKEN_SLICES" > automatisation/tokens/token-slices.json || true
           [ -n "$TOKEN_CLIPPING" ] && printf '%s' "$TOKEN_CLIPPING" > automatisation/tokens/token-clipping.json || true
+          [ -n "$TOKEN_SPORT" ] && printf '%s' "$TOKEN_SPORT" > automatisation/tokens/token-sport.json || true
+          [ -n "$TOKEN_TECH" ] && printf '%s' "$TOKEN_TECH" > automatisation/tokens/token-tech.json || true
+          [ -n "$TOKEN_DISCIPLINE" ] && printf '%s' "$TOKEN_DISCIPLINE" > automatisation/tokens/token-discipline.json || true
+          [ -n "$TOKEN_ECRAN" ] && printf '%s' "$TOKEN_ECRAN" > automatisation/tokens/token-ecran.json || true
+          [ -n "$TOKEN_CREATEURS" ] && printf '%s' "$TOKEN_CREATEURS" > automatisation/tokens/token-createurs.json || true
 
       - name: Repondre (commentaires principaux seulement)
         if: steps.heure.outputs.go == '1'

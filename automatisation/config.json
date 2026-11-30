@@ -53,6 +53,36 @@
       "handle": "@TenThousandSlices",
       "id": "UCDOznYF40GmGc5HtuJGaocw",
       "folder": "videos/slices"
+    },
+    "sport": {
+      "name": "Game Time Cuts",
+      "handle": "@GameTimeCutsTV",
+      "id": "UC5Dsuyqyru3iDruvjWx1YRQ",
+      "folder": "videos/sport"
+    },
+    "tech": {
+      "name": "App Lab Clips",
+      "handle": "@AppLabClips",
+      "id": "UCSoDQOxFuunOcmFPwrh7aaQ",
+      "folder": "videos/tech"
+    },
+    "discipline": {
+      "name": "Daily Discipline Cuts",
+      "handle": "@DailyDisciplineCuts",
+      "id": "UCDdwH6r7JPg7DIbL9ew4HGw",
+      "folder": "videos/discipline"
+    },
+    "ecran": {
+      "name": "Big Screen Cuts",
+      "handle": "@BigScreenCutsTV",
+      "id": "UCv1YlV04oQ3qSfDjtqI3b-w",
+      "folder": "videos/ecran"
+    },
+    "createurs": {
+      "name": "Creator Story Cuts",
+      "handle": "@CreatorStoryCutsTV",
+      "id": "UCZN0_CRNIN7UyTcuPwAslbA",
+      "folder": "videos/createurs"
     }
   },
   "upload_defaults": {
