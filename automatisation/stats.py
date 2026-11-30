@@ -294,9 +294,13 @@ def last_pub_ms(data):
 
 def page(data, hist=None):
     T = {k: sum(d[k] for d in data) for k in ("subs", "views", "likes", "comments", "public", "scheduled")}
+    def sep(i):  # ligne entre 2 paliers d'objectif (Moha, 30/11)
+        if i and goal(data[i - 1]["views"]) != goal(data[i]["views"]):
+            return '<div style="border-top:1px solid #ffffff2e;margin:8px 0 6px"></div>'
+        return ""
     share = "".join(
-        f'<div class="sh"><span><button class="shn" type="button" data-ch="{d["key"]}">{e(d["name"])}</button></span><div class="bar thin"><i style="width:{min(100, 100*d["views"]/goal(d["views"])):.1f}%;background:{LOOK[d["key"]]["c"]}"></i></div><b>{n(d["views"])} <small>/ {n(goal(d["views"]))}</small></b></div>'
-        for d in data)
+        sep(i) + f'<div class="sh"><span><button class="shn" type="button" data-ch="{d["key"]}">{e(d["name"])}</button></span><div class="bar thin"><i style="width:{min(100, 100*d["views"]/goal(d["views"])):.1f}%;background:{LOOK[d["key"]]["c"]}"></i></div><b>{n(d["views"])} <small>/ {n(goal(d["views"]))}</small></b></div>'
+        for i, d in enumerate(data))
     now = dt.datetime.now(BXL)
     if "--out" in sys.argv:  # en ligne : GitHub démarre avec quelques minutes de retard → on affiche le créneau (h00 / h30)
         now = now.replace(minute=0 if now.minute < 30 else 30, second=0, microsecond=0)
