@@ -130,7 +130,7 @@ function draw(){
       const quand = `${JOURS[d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth()+1)} à ${pad(d.getHours())}h${pad(d.getMinutes())}`;
       const total = c.auto ? best[1] : c.base + best[1];
       const gain = c.auto ? best[1] - (c.pts.length ? c.pts[0][1] : 0) : best[1];
-      tip.innerHTML = `<div style="opacity:.7">${quand}</div><b>${fmt(total)}</b> ${c.lab.toLowerCase()} <span style="color:${gain>=0?"#4ade80":"#f87171"}">(${gain>=0?"+":"−"}${fmt(Math.abs(gain))})</span>`;
+      tip.innerHTML = `<div style="opacity:.7">${quand}</div><b>${fmt(total)}</b> ${c.lab.toLowerCase()}${c.auto ? "" : ` <span style="color:${gain>=0?"#4ade80":"#f87171"}">(${gain>=0?"+":"−"}${fmt(Math.abs(gain))} sur la période)</span>`}`;
       tip.style.display = "";
       const px = x / c.W * r.width + (r.left - box.getBoundingClientRect().left), py = y / c.Hh * r.height + (r.top - box.getBoundingClientRect().top);
       const w = tip.offsetWidth, bw = box.clientWidth;
