@@ -27,7 +27,7 @@ def data_json(data, look):
             "subs": d["subs"], "views": d["views"],
             "top": top, "last": last,
             "eps": [{"id": v["id"], "t": v["title"], "day": v["day"], "p": v["privacy"],
-                     "date": v["publishAt"] if v["privacy"] != "public" and v["publishAt"] else v["published"],
+                     "date": v["publishAt"] if v["privacy"] != "public" and v["publishAt"] else v["published"], "sched": bool(v["privacy"] != "public" and v["publishAt"]),
                      "v": v["views"], "l": v["likes"], "c": v["comments"],
                      "r": round(v["ret"]["pct"]) if v.get("ret") else None} for v in vids],
         }
@@ -84,7 +84,7 @@ function open(k){
         <span class="badge${e.id === c.top ? " gold" : ""}">${e.id === c.top ? "🏆 " : ""}${lab}</span>
         ${e.id === c.last ? '<span class="badge new">Dernier</span>' : ""}</div>
       <div class="bd"><div class="tt">${esc(e.t)}</div>
-        <div class="dt">${pub ? "en ligne · " : e.p === "private" && e.date ? "programmé · " : "privé · "}${dd(e.date)}</div>
+        <div class="dt">${pub ? "en ligne · " + dd(e.date) : e.sched ? "programmé · " + dd(e.date) : "privé (pas programmé)"}</div>
         <div class="st"><div><span>Vues</span><b>${n(e.v)}</b></div><div><span>J'aime</span><b>${n(e.l)}</b></div>
           <div><span>Commentaires</span><b>${n(e.c)}</b></div><div><span>Rétention</span><b>${e.r == null ? "—" : e.r + " %"}</b></div></div></div></a>`;
   }).join("");
