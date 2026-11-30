@@ -55,7 +55,7 @@ function draw(){
   document.querySelectorAll(".rg button").forEach(b => b.classList.toggle("on", b.dataset.r===cur));
   const from = auto ? "le début du suivi" : cur==="pub" ? "la publication de 13h (" + pad(s.getDate())+"/"+pad(s.getMonth()+1)+")" : unit==="h" ? (s.getHours()===0 ? "minuit" : "midi") : "le " + pad(s.getDate())+"/"+pad(s.getMonth()+1);
   document.getElementById("evo-sub").textContent = (auto ? "Totaux, " : "Gagné depuis " + from + " · ") + "période : " + R[cur];
-  let html = "";
+  let html = ""; const CH = [];
   for (const [lab, k] of M) {
     let pts = [], base = 0;
     if (auto) {
@@ -103,12 +103,43 @@ function draw(){
     } else {
       g += `<text x="${(L+W-Rm)/2}" y="${(Hh-B)/2+T}" text-anchor="middle" class="tk">pas encore assez de points sur cette période</text>`;
     }
+    CH.push({lab, pts, base, auto, X, Y, S, E, W, Hh, T, B, L, Rm});
+    g += `<g class="hv" style="display:none;pointer-events:none"><line y1="${T}" y2="${Hh-B}" stroke="#fff" stroke-opacity=".45" stroke-dasharray="2 3"/><circle r="5" fill="#4ade80" stroke="#0b0d12" stroke-width="2"/></g>`;
     const cls = gain >= 0 ? "up" : "down";
-    html += `<div class="chart"><div class="ch-h"><span>${lab}</span><b>${fmt(last)}</b><em class="${cls}">${gain>=0?"+":"−"}${fmt(Math.abs(gain))}</em></div>`
+    html += `<div class="chart" style="position:relative"><div class="ch-h"><span>${lab}</span><b>${fmt(last)}</b><em class="${cls}">${gain>=0?"+":"−"}${fmt(Math.abs(gain))}</em></div>`
       + `<svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" role="img" aria-label="${lab} : ${gain>=0?"+":"−"}${fmt(Math.abs(gain))}, ${R[cur]}">`
-      + `<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>${g}</svg></div>`;
+      + `<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>${g}</svg><div class="tip" style="display:none;position:absolute;pointer-events:none;background:#0b0d12f2;border:1px solid #ffffff30;border-radius:8px;padding:5px 9px;font-size:12px;line-height:1.35;white-space:nowrap;z-index:5"></div></div>`;
   }
   document.getElementById("charts").innerHTML = html;
+  // Survol (Moha, 30/11) : la souris montre où on en était à ce moment-là
+  const JOURS = ["dim.","lun.","mar.","mer.","jeu.","ven.","sam."];
+  document.querySelectorAll("#charts .chart").forEach((box, i) => {
+    const c = CH[i], svg = box.querySelector("svg"), hv = svg.querySelector(".hv"), tip = box.querySelector(".tip");
+    const hide = () => { hv.style.display = "none"; tip.style.display = "none"; };
+    const move = ev => {
+      if (c.pts.length < 1) return hide();
+      const r = svg.getBoundingClientRect(), cx = (ev.touches ? ev.touches[0].clientX : ev.clientX);
+      const xs = (cx - r.left) / r.width * c.W;
+      const t = c.S + (xs - c.L) / (c.W - c.L - c.Rm) * (c.E - c.S);
+      let best = c.pts[0];
+      for (const p of c.pts) if (Math.abs(p[0] - t) < Math.abs(best[0] - t)) best = p;
+      const x = c.X(best[0]), y = c.Y(best[1]);
+      hv.style.display = ""; const ln = hv.querySelector("line"), ci = hv.querySelector("circle");
+      ln.setAttribute("x1", x); ln.setAttribute("x2", x); ci.setAttribute("cx", x); ci.setAttribute("cy", y);
+      const d = new Date(best[0]);
+      const quand = `${JOURS[d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth()+1)} à ${pad(d.getHours())}h${pad(d.getMinutes())}`;
+      const total = c.auto ? best[1] : c.base + best[1];
+      const gain = c.auto ? best[1] - (c.pts.length ? c.pts[0][1] : 0) : best[1];
+      tip.innerHTML = `<div style="opacity:.7">${quand}</div><b>${fmt(total)}</b> ${c.lab.toLowerCase()} <span style="color:${gain>=0?"#4ade80":"#f87171"}">(${gain>=0?"+":"−"}${fmt(Math.abs(gain))})</span>`;
+      tip.style.display = "";
+      const px = x / c.W * r.width + (r.left - box.getBoundingClientRect().left), py = y / c.Hh * r.height + (r.top - box.getBoundingClientRect().top);
+      const w = tip.offsetWidth, bw = box.clientWidth;
+      tip.style.left = Math.min(Math.max(4, px - w / 2), bw - w - 4) + "px";
+      tip.style.top = Math.max(0, py - tip.offsetHeight - 12) + "px";
+    };
+    svg.addEventListener("mousemove", move); svg.addEventListener("touchmove", move, {passive:true}); svg.addEventListener("touchstart", move, {passive:true});
+    svg.addEventListener("mouseleave", hide); svg.addEventListener("touchend", hide);
+  });
 }
 document.querySelectorAll(".rg button").forEach(b => b.addEventListener("click", () => {
   cur = b.dataset.r; try { localStorage.setItem("evo-range2", cur); } catch(e) {} draw();
