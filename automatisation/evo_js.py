@@ -81,7 +81,8 @@ function draw(){
       if (before.length) pts.push([S, 0]);
       for (const p of inside) pts.push([p[0], p[k]-base]);
     }
-    const last = H.length ? H[H.length-1][k] : 0;
+    // Chiffre en gros = total à la FIN de la période choisie (Moha, 01/12), pas le total d'aujourd'hui
+    const last = auto || !pts.length ? (H.length ? H[H.length-1][k] : 0) : base + pts[pts.length-1][1];
     const gain = pts.length ? (auto ? pts[pts.length-1][1] - pts[0][1] : pts[pts.length-1][1]) : 0;
     // échelle propre à CE graphique : on zoome sur ses valeurs, graduations rondes
     const vals = pts.map(p => p[1]);
