@@ -11,11 +11,15 @@ const H = JSON.parse(document.getElementById('hist-data').textContent); // [[t_m
 const M = [["Vues",1],["Abonnés",2],["J'aime",3],["Commentaires",4]];
 // « Depuis dernière publi » = depuis la sortie de 13h (heure de référence de toutes les chaînes), pas le dernier clip publié
 const LP = (() => { const n = new Date(), d = new Date(n); d.setHours(13,0,0,0); if (n < d) d.setDate(d.getDate()-1); return d.getTime(); })();
-const R = {"normal":"depuis le début","pub":"depuis 13h","13h":"de 13h hier à 13h aujourd'hui","12h":"12 h","1j":"1 jour","7j":"7 jours","15j":"15 jours","30j":"30 jours","libre":"période choisie"};
-// Période au choix (Moha, 01/12) : « 13h → 13h » = la dernière journée complète de publication ; « Choisir… » = de / à
-const deI = document.getElementById("evo-de"), aI = document.getElementById("evo-a"), libreBox = document.getElementById("rg-libre");
-const loc = d => new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,16);
-if (deI && aI) { deI.value = loc(new Date(LP - 864e5)); aI.value = loc(new Date(LP)); }
+const R = {"normal":"depuis le début","pub":"depuis 13h","per":"de 13h à 13h","12h":"12 h","1j":"1 jour","7j":"7 jours","15j":"15 jours","30j":"30 jours"};
+// Période (Moha, 01/12) : menu « Période » = une journée de 13h à 13h le lendemain : hier, avant-hier, puis les dates (7 max)
+const perSel = document.getElementById("evo-per");
+let perOff = 1; // 1 = hier (13h hier → 13h aujourd'hui), 2 = avant-hier, ...
+if (perSel) {
+  const jj = n => { const d = new Date(LP - n*864e5); return pad(d.getDate())+"/"+pad(d.getMonth()+1); };
+  perSel.innerHTML = '<option value="" disabled selected>Période ▾</option>' + [1,2,3,4,5,6,7].map(n =>
+    `<option value="${n}">${n===1 ? "Hier ("+jj(1)+")" : n===2 ? "Avant-hier ("+jj(2)+")" : "Le "+jj(n)}</option>`).join("");
+}
 let cur = "normal";
 try { const s = localStorage.getItem("evo-range2"); if (R[s]) cur = s; } catch(e) {}
 const fmt = n => Math.round(n).toLocaleString("fr-FR");
@@ -36,9 +40,8 @@ function bounds(r){
     const S = LP || now.getTime() - 3600e3, E = Math.max(now.getTime(), S + 3600e3), span = (E - S) / 3600e3;
     return [new Date(S), new Date(E), span <= 36 ? Math.max(1, Math.ceil(span/6)) : Math.max(1, Math.ceil(span/24/6)), span <= 36 ? "h" : "d", false];
   }
-  if (r === "13h" || r === "libre") {
-    let S = LP - 864e5, E = LP;
-    if (r === "libre" && deI && aI) { const a = new Date(deI.value).getTime(), b = new Date(aI.value).getTime(); if (a && b && b > a) { S = a; E = b; } }
+  if (r === "per") {
+    const S = LP - perOff*864e5, E = S + 864e5;
     const span = (E - S) / 3600e3;
     return [new Date(S), new Date(E), span <= 36 ? Math.max(1, Math.ceil(span/6)) : Math.max(1, Math.ceil(span/24/6)), span <= 36 ? "h" : "d", false];
   }
@@ -63,9 +66,9 @@ function draw(){
   const [s,e,step,unit,auto] = bounds(cur), S = s.getTime(), E = e.getTime();
   const W=600, Hh=200, L=46, Rm=14, T=12, B=26, now = Date.now();
   document.querySelectorAll(".rg button").forEach(b => b.classList.toggle("on", b.dataset.r===cur));
-  if (libreBox) libreBox.style.display = cur === "libre" ? "flex" : "none";
-  const from = auto ? "le début du suivi" : (cur==="13h"||cur==="libre") ? pad(s.getDate())+"/"+pad(s.getMonth()+1)+" "+pad(s.getHours())+"h"+pad(s.getMinutes())+" jusqu'au "+pad(e.getDate())+"/"+pad(e.getMonth()+1)+" "+pad(e.getHours())+"h"+pad(e.getMinutes()) : cur==="pub" ? "la publication de 13h (" + pad(s.getDate())+"/"+pad(s.getMonth()+1)+")" : unit==="h" ? (s.getHours()===0 ? "minuit" : "midi") : "le " + pad(s.getDate())+"/"+pad(s.getMonth()+1);
-  document.getElementById("evo-sub").textContent = (auto ? "Totaux, " : (cur==="13h"||cur==="libre" ? "Gagné du " : "Gagné depuis ") + from + " · ") + "période : " + R[cur];
+  if (perSel) { perSel.style.borderColor = cur === "per" ? "#fff" : ""; if (cur === "per") perSel.value = String(perOff); else perSel.value = ""; }
+  const from = auto ? "le début du suivi" : cur==="per" ? pad(s.getDate())+"/"+pad(s.getMonth()+1)+" "+pad(s.getHours())+"h"+pad(s.getMinutes())+" jusqu'au "+pad(e.getDate())+"/"+pad(e.getMonth()+1)+" "+pad(e.getHours())+"h"+pad(e.getMinutes()) : cur==="pub" ? "la publication de 13h (" + pad(s.getDate())+"/"+pad(s.getMonth()+1)+")" : unit==="h" ? (s.getHours()===0 ? "minuit" : "midi") : "le " + pad(s.getDate())+"/"+pad(s.getMonth()+1);
+  document.getElementById("evo-sub").textContent = (auto ? "Totaux, " : (cur==="per" ? "Gagné du " : "Gagné depuis ") + from + " · ") + "période : " + R[cur];
   let html = ""; const CH = [];
   for (const [lab, k] of M) {
     let pts = [], base = 0;
@@ -155,7 +158,8 @@ function draw(){
 document.querySelectorAll(".rg button").forEach(b => b.addEventListener("click", () => {
   cur = b.dataset.r; try { localStorage.setItem("evo-range2", cur); } catch(e) {} draw();
 }));
-if (deI) [deI, aI].forEach(i => i.addEventListener("change", () => { if (cur === "libre") draw(); }));
+if (perSel) perSel.addEventListener("change", () => { perOff = +perSel.value || 1; cur = "per"; try { localStorage.setItem("evo-range2", cur); localStorage.setItem("evo-per", perOff); } catch(e) {} draw(); });
+try { const o = +localStorage.getItem("evo-per"); if (o >= 1 && o <= 7) perOff = o; } catch(e) {}
 draw();
 })();
 </script>
