@@ -385,7 +385,11 @@ h3{{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:var(--mut)}
     <div class="muted" style="margin-top:14px">{T['public']} Shorts en ligne{f" · {T['scheduled']} programmés" if T['scheduled'] else ''}</div></div>
 </div>
 <div class="evo"><div class="evo-h"><div><h2>Évolution · total des {len(data)} chaînes</h2><div class="leg" id="evo-sub"></div></div>
-<div class="rg">{''.join(f'<button data-r="{r}">{ {"normal": "Normal", "pub": "Depuis dernière publi"}.get(r, r)}</button>' for r in ("normal", "pub", "12h", "1j", "7j", "15j", "30j"))}</div></div>
+<div class="rg">{''.join(f'<button data-r="{r}">{ {"normal": "Normal", "pub": "Depuis 13h", "13h": "13h → 13h", "libre": "Choisir…"}.get(r, r)}</button>' for r in ("normal", "pub", "13h", "12h", "1j", "7j", "15j", "30j", "libre"))}</div></div>
+<div class="rg-libre" id="rg-libre" style="display:none;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 12px;font-size:13px;color:var(--mut)">
+  <label>de <input type="datetime-local" id="evo-de" style="background:#141821;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:5px 8px;color-scheme:dark"></label>
+  <label>à <input type="datetime-local" id="evo-a" style="background:#141821;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:5px 8px;color-scheme:dark"></label>
+</div>
 <div class="charts" id="charts"></div></div>
 <script type="application/json" id="hist-data">{hist_json(hist)}</script><script type="application/json" id="last-pub">{last_pub_ms(data)}</script>{EVO_JS}
 <div class="cols">{''.join(column(d) for d in data)}{''.join(pending_column(k, ch) for k, ch in PENDING)}</div>
