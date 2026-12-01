@@ -16,7 +16,7 @@ const R = {"normal":"depuis le début","pub":"depuis 13h","per":"de 13h à 13h",
 const perSel = document.getElementById("evo-per");
 let perOff = 1; // 1 = hier (13h hier → 13h aujourd'hui), 2 = avant-hier, ...
 if (perSel) {
-  const jj = n => { const d = new Date(LP - n*864e5); return pad(d.getDate())+"/"+pad(d.getMonth()+1); };
+  const p2 = x => String(x).padStart(2,"0"), jj = n => { const d = new Date(LP - n*864e5); return p2(d.getDate())+"/"+p2(d.getMonth()+1); };
   perSel.innerHTML = '<option value="" disabled selected>Période ▾</option>' + [1,2,3,4,5,6,7].map(n =>
     `<option value="${n}">${n===1 ? "Hier ("+jj(1)+")" : n===2 ? "Avant-hier ("+jj(2)+")" : "Le "+jj(n)}</option>`).join("");
 }
