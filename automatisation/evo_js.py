@@ -15,10 +15,13 @@ const R = {"normal":"depuis le début","pub":"depuis 13h","per":"de 13h à 13h",
 // Période (Moha, 01/12) : menu « Période » = une journée de 13h à 13h le lendemain : hier, avant-hier, puis les dates (7 max)
 const perSel = document.getElementById("evo-per");
 let perOff = 1; // 1 = hier (13h hier → 13h aujourd'hui), 2 = avant-hier, ...
+const p2 = x => String(x).padStart(2,"0"), jj = n => { const d = new Date(LP - n*864e5); return p2(d.getDate())+"/"+p2(d.getMonth()+1); };
+const perLab = n => n===1 ? "Hier ("+jj(1)+")" : n===2 ? "Avant-hier ("+jj(2)+")" : "Le "+jj(n);
+const perBtn = perSel && perSel.querySelector(".pbtn"), perList = perSel && perSel.querySelector(".plist");
 if (perSel) {
-  const p2 = x => String(x).padStart(2,"0"), jj = n => { const d = new Date(LP - n*864e5); return p2(d.getDate())+"/"+p2(d.getMonth()+1); };
-  perSel.innerHTML = '<option value="" disabled selected>📅 ▾</option>' + [1,2,3,4,5,6,7].map(n =>
-    `<option value="${n}">${n===1 ? "Hier ("+jj(1)+")" : n===2 ? "Avant-hier ("+jj(2)+")" : "Le "+jj(n)}</option>`).join("");
+  perList.innerHTML = [1,2,3,4,5,6,7].map(n => `<div class="pit" data-n="${n}">${perLab(n)}</div>`).join("");
+  perBtn.addEventListener("click", ev => { ev.stopPropagation(); perSel.classList.toggle("open"); });
+  document.addEventListener("click", () => perSel.classList.remove("open"));
 }
 let cur = "normal";
 try { const s = localStorage.getItem("evo-range2"); if (R[s]) cur = s; } catch(e) {}
@@ -66,7 +69,7 @@ function draw(){
   const [s,e,step,unit,auto] = bounds(cur), S = s.getTime(), E = e.getTime();
   const W=600, Hh=200, L=46, Rm=14, T=12, B=26, now = Date.now();
   document.querySelectorAll(".rg button").forEach(b => b.classList.toggle("on", b.dataset.r===cur));
-  if (perSel) { perSel.style.borderColor = cur === "per" ? "#fff" : ""; if (cur === "per") perSel.value = String(perOff); else perSel.value = ""; }
+  if (perSel) { perBtn.textContent = perLab(perOff) + " ▾"; perBtn.classList.toggle("on", cur === "per"); perList.querySelectorAll(".pit").forEach(x => x.classList.toggle("sel", cur === "per" && +x.dataset.n === perOff)); }
   const from = auto ? "le début du suivi" : cur==="per" ? pad(s.getDate())+"/"+pad(s.getMonth()+1)+" "+pad(s.getHours())+"h"+pad(s.getMinutes())+" jusqu'au "+pad(e.getDate())+"/"+pad(e.getMonth()+1)+" "+pad(e.getHours())+"h"+pad(e.getMinutes()) : cur==="pub" ? "la publication de 13h (" + pad(s.getDate())+"/"+pad(s.getMonth()+1)+")" : unit==="h" ? (s.getHours()===0 ? "minuit" : "midi") : "le " + pad(s.getDate())+"/"+pad(s.getMonth()+1);
   document.getElementById("evo-sub").textContent = (auto ? "Totaux, " : (cur==="per" ? "Gagné du " : "Gagné depuis ") + from + " · ") + "période : " + R[cur];
   let html = ""; const CH = [];
@@ -159,7 +162,7 @@ function draw(){
 document.querySelectorAll(".rg button").forEach(b => b.addEventListener("click", () => {
   cur = b.dataset.r; try { localStorage.setItem("evo-range2", cur); } catch(e) {} draw();
 }));
-if (perSel) perSel.addEventListener("change", () => { perOff = +perSel.value || 1; cur = "per"; try { localStorage.setItem("evo-range2", cur); localStorage.setItem("evo-per", perOff); } catch(e) {} draw(); });
+if (perSel) perList.querySelectorAll(".pit").forEach(x => x.addEventListener("click", () => { perOff = +x.dataset.n; perSel.classList.remove("open"); cur = "per"; try { localStorage.setItem("evo-range2", cur); localStorage.setItem("evo-per", perOff); } catch(e) {} draw(); }));
 try { const o = +localStorage.getItem("evo-per"); if (o >= 1 && o <= 7) perOff = o; } catch(e) {}
 draw();
 })();
