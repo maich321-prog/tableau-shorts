@@ -28,6 +28,9 @@ LOOK = {
     "gorilles": {"c": "#84cc16", "c2": "#78350f", "logo": "chaines/30k-humans-vs-gorillas/logo.png", "days": 0, "count": "Humains / 30 000"},
     "ile": {"c": "#0ea5e9", "c2": "#f59e0b", "logo": "chaines/island-of-one/logo.png", "days": 0, "count": "Habitants"},
     "slices": {"c": "#84cc16", "c2": "#1f2937", "logo": "chaines/ten-thousand-slices/logo.png", "days": 0, "count": "Coupes"},
+    "boucle": {"c": "#7C4DFF", "c2": "#2e1065", "logo": "chaines/endless-drop/logo.png", "days": 0, "count": "Vidéos en ligne"},
+    "doer": {"c": "#FF6B35", "c2": "#7c2d12", "logo": "chaines/overthinker-vs-doer/logo.png", "days": 0, "count": "Vidéos en ligne"},
+    "cuillere": {"c": "#C1773A", "c2": "#451a03", "logo": "chaines/tiny-spoon-city/logo.png", "days": 0, "count": "Jours"},
     "clipping": {"c": "#ef4444", "c2": "#111827", "logo": "chaines/straight-talk-cuts/logo.png", "days": 0, "count": "Clips en ligne"},
     "sport": {"c": "#22c55e", "c2": "#14532d", "logo": "chaines/game-time-cuts/logo.png", "days": 0, "count": "Clips en ligne"},
     "tech": {"c": "#06b6d4", "c2": "#164e63", "logo": "chaines/app-lab-clips/logo.png", "days": 0, "count": "Clips en ligne"},
@@ -47,7 +50,7 @@ def pending_column(key, ch):
   <div class="big"><span>Statut</span><b style="font-size:20px">🚧 Bientôt</b></div>
   <div class="prog"><div class="ph"><span>Chaîne YouTube</span><b>à créer puis autoriser</b></div></div>
 </section>"""
-NO_VOTE = {"villes", "explications", "clipping", "gorilles", "ile", "slices", "sport", "tech", "discipline", "ecran", "createurs"}
+NO_VOTE = {"villes", "explications", "clipping", "gorilles", "ile", "slices", "boucle", "doer", "cuillere", "sport", "tech", "discipline", "ecran", "createurs"}
 BXL = ZoneInfo("Europe/Brussels")
 e = html.escape
 

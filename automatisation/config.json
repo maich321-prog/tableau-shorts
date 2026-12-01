@@ -83,6 +83,24 @@
       "handle": "@CreatorStoryCutsTV",
       "id": "UCZN0_CRNIN7UyTcuPwAslbA",
       "folder": "videos/createurs"
+    },
+    "boucle": {
+      "name": "Endless Drop",
+      "handle": "@EndlessDropTV",
+      "id": "UC1b7dGSohfpADFXXxfW_adQ",
+      "folder": "videos/boucle"
+    },
+    "doer": {
+      "name": "Overthinker vs Doer",
+      "handle": "@OverthinkerVsDoerTV",
+      "id": "UC9gmWYE1tTiWRLJnsFS-moA",
+      "folder": "videos/doer"
+    },
+    "cuillere": {
+      "name": "Tiny Spoon City",
+      "handle": "@TinySpoonCityTV",
+      "id": "UCzZG-0gbcZuZssx_72z1kvw",
+      "folder": "videos/cuillere"
     }
   },
   "upload_defaults": {

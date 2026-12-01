@@ -36,6 +36,9 @@ jobs:
           TOKEN_GORILLES: ${{ secrets.TOKEN_GORILLES }}
           TOKEN_ILE: ${{ secrets.TOKEN_ILE }}
           TOKEN_SLICES: ${{ secrets.TOKEN_SLICES }}
+          TOKEN_BOUCLE: ${{ secrets.TOKEN_BOUCLE }}
+          TOKEN_DOER: ${{ secrets.TOKEN_DOER }}
+          TOKEN_CUILLERE: ${{ secrets.TOKEN_CUILLERE }}
           TOKEN_CLIPPING: ${{ secrets.TOKEN_CLIPPING }}
           TOKEN_SPORT: ${{ secrets.TOKEN_SPORT }}
           TOKEN_TECH: ${{ secrets.TOKEN_TECH }}
@@ -52,6 +55,9 @@ jobs:
           [ -n "$TOKEN_GORILLES" ] && printf '%s' "$TOKEN_GORILLES" > automatisation/tokens/token-gorilles.json || true
           [ -n "$TOKEN_ILE" ] && printf '%s' "$TOKEN_ILE" > automatisation/tokens/token-ile.json || true
           [ -n "$TOKEN_SLICES" ] && printf '%s' "$TOKEN_SLICES" > automatisation/tokens/token-slices.json || true
+          [ -n "$TOKEN_BOUCLE" ] && printf '%s' "$TOKEN_BOUCLE" > automatisation/tokens/token-boucle.json || true
+          [ -n "$TOKEN_DOER" ] && printf '%s' "$TOKEN_DOER" > automatisation/tokens/token-doer.json || true
+          [ -n "$TOKEN_CUILLERE" ] && printf '%s' "$TOKEN_CUILLERE" > automatisation/tokens/token-cuillere.json || true
           [ -n "$TOKEN_CLIPPING" ] && printf '%s' "$TOKEN_CLIPPING" > automatisation/tokens/token-clipping.json || true
           [ -n "$TOKEN_SPORT" ] && printf '%s' "$TOKEN_SPORT" > automatisation/tokens/token-sport.json || true
           [ -n "$TOKEN_TECH" ] && printf '%s' "$TOKEN_TECH" > automatisation/tokens/token-tech.json || true
