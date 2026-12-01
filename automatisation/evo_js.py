@@ -121,7 +121,7 @@ function draw(){
     CH.push({lab, pts, base, auto, X, Y, S, E, W, Hh, T, B, L, Rm});
     g += `<g class="hv" style="display:none;pointer-events:none"><line y1="${T}" y2="${Hh-B}" stroke="#fff" stroke-opacity=".45" stroke-dasharray="2 3"/><circle r="5" fill="#4ade80" stroke="#0b0d12" stroke-width="2"/></g>`;
     const cls = gain >= 0 ? "up" : "down";
-    html += `<div class="chart" style="position:relative"><div class="ch-h"><span>${lab}</span><b>${fmt(last)}</b><em class="${cls}">${gain>=0?"+":"−"}${fmt(Math.abs(gain))}</em></div>`
+    html += `<div class="chart" style="position:relative"><div class="ch-h"><span>${lab}</span>${auto ? "" : `<small style="margin-left:auto;margin-right:8px;font-size:12px;color:#97a0b3;white-space:nowrap" title="au début de la période">début ${fmt(base)} →</small>`}<b>${fmt(last)}</b><em class="${cls}">${gain>=0?"+":"−"}${fmt(Math.abs(gain))}</em></div>`
       + `<svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" role="img" aria-label="${lab} : ${gain>=0?"+":"−"}${fmt(Math.abs(gain))}, ${R[cur]}">`
       + `<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>${g}</svg><div class="tip" style="display:none;position:absolute;pointer-events:none;background:#0b0d12f2;border:1px solid #ffffff30;border-radius:8px;padding:5px 9px;font-size:12px;line-height:1.35;white-space:nowrap;z-index:5"></div></div>`;
   }
