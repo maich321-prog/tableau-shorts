@@ -17,14 +17,16 @@ const perSel = document.getElementById("evo-per");
 let perOff = 1; // 1 = hier (13h hier → 13h aujourd'hui), 2 = avant-hier, ...
 const p2 = x => String(x).padStart(2,"0"), jj = n => { const d = new Date(LP - n*864e5); return p2(d.getDate())+"/"+p2(d.getMonth()+1); };
 const perLab = n => n===1 ? "Hier ("+jj(1)+")" : n===2 ? "Avant-hier ("+jj(2)+")" : "Le "+jj(n);
+const hierBtn = document.getElementById("evo-hier");
+if (hierBtn) hierBtn.addEventListener("click", () => { perOff = 1; cur = "per"; try { localStorage.setItem("evo-range2", cur); localStorage.setItem("evo-per", 1); } catch(e) {} draw(); });
 const perBtn = perSel && perSel.querySelector(".pbtn"), perList = perSel && perSel.querySelector(".plist");
 if (perSel) {
-  perList.innerHTML = [1,2,3,4,5,6,7].map(n => `<div class="pit" data-n="${n}">${perLab(n)}</div>`).join("");
+  perList.innerHTML = [2,3,4,5,6,7].map(n => `<div class="pit" data-n="${n}">${perLab(n)}</div>`).join("");
   perBtn.addEventListener("click", ev => { ev.stopPropagation(); perSel.classList.toggle("open"); });
   document.addEventListener("click", () => perSel.classList.remove("open"));
 }
-let cur = "normal";
-try { const s = localStorage.getItem("evo-range2"); if (R[s]) cur = s; } catch(e) {}
+let cur = "pub";
+try { const s = localStorage.getItem("evo-range2"); if (R[s] && s !== "normal") cur = s; } catch(e) {}
 const fmt = n => Math.round(n).toLocaleString("fr-FR");
 const short = n => Math.abs(n) >= 1e6 ? (n/1e6).toLocaleString("fr-FR",{maximumFractionDigits:1})+" M" : Math.abs(n) >= 1e4 ? Math.round(n/1e3)+" k" : fmt(n);
 const pad = n => String(n).padStart(2,"0");
@@ -69,7 +71,7 @@ function draw(){
   const [s,e,step,unit,auto] = bounds(cur), S = s.getTime(), E = e.getTime();
   const W=600, Hh=200, L=46, Rm=14, T=12, B=26, now = Date.now();
   document.querySelectorAll(".rg button").forEach(b => b.classList.toggle("on", b.dataset.r===cur));
-  if (perSel) { perBtn.textContent = perLab(perOff) + " ▾"; perBtn.classList.toggle("on", cur === "per"); perList.querySelectorAll(".pit").forEach(x => x.classList.toggle("sel", cur === "per" && +x.dataset.n === perOff)); }
+  if (perSel) { perBtn.textContent = perLab(Math.max(perOff,2)) + " ▾"; perBtn.classList.toggle("on", cur === "per" && perOff >= 2); hierBtn.classList.toggle("on", cur === "per" && perOff === 1); perList.querySelectorAll(".pit").forEach(x => x.classList.toggle("sel", cur === "per" && +x.dataset.n === perOff)); }
   const from = auto ? "le début du suivi" : cur==="per" ? pad(s.getDate())+"/"+pad(s.getMonth()+1)+" "+pad(s.getHours())+"h"+pad(s.getMinutes())+" jusqu'au "+pad(e.getDate())+"/"+pad(e.getMonth()+1)+" "+pad(e.getHours())+"h"+pad(e.getMinutes()) : cur==="pub" ? "la publication de 13h (" + pad(s.getDate())+"/"+pad(s.getMonth()+1)+")" : unit==="h" ? (s.getHours()===0 ? "minuit" : "midi") : "le " + pad(s.getDate())+"/"+pad(s.getMonth()+1);
   document.getElementById("evo-sub").textContent = (auto ? "Totaux, " : (cur==="per" ? "Gagné du " : "Gagné depuis ") + from + " · ") + "période : " + R[cur];
   let html = ""; const CH = [];

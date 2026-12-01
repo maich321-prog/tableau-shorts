@@ -388,7 +388,7 @@ h3{{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:var(--mut)}
     <div class="muted" style="margin-top:14px">{T['public']} Shorts en ligne{f" · {T['scheduled']} programmés" if T['scheduled'] else ''}</div></div>
 </div>
 <div class="evo"><div class="evo-h"><div><h2>Évolution · total des {len(data)} chaînes</h2><div class="leg" id="evo-sub"></div></div>
-<div class="rg">{''.join(f'<button data-r="{r}">{ {"normal": "Normal", "pub": "Depuis 13h"}.get(r, r)}</button>' for r in ("normal", "pub"))}<div id="evo-per" class="pmenu"><div class="pbtn" role="button" tabindex="0"></div><div class="plist"></div></div>{''.join(f'<button data-r="{r}">{r}</button>' for r in ("12h", "1j", "7j", "15j", "30j"))}</div></div>
+<div class="rg">{''.join(f'<button data-r="{r}">{ {"normal": "Normal", "pub": "Depuis 13h"}.get(r, r)}</button>' for r in ("pub",))}<div id="evo-hier" class="pbtn" role="button" tabindex="0">Hier</div><div id="evo-per" class="pmenu"><div class="pbtn" role="button" tabindex="0"></div><div class="plist"></div></div>{''.join(f'<button data-r="{r}">{r}</button>' for r in ("12h", "1j", "7j", "15j", "30j"))}</div></div>
 <div style="font-size:11px;color:var(--mut);margin:-4px 0 10px;text-align:right">période = de 13h à 13h le lendemain</div>
 <div class="charts" id="charts"></div></div>
 <script type="application/json" id="hist-data">{hist_json(hist)}</script><script type="application/json" id="last-pub">{last_pub_ms(data)}</script>{EVO_JS}
