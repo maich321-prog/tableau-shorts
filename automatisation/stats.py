@@ -158,6 +158,21 @@ def update_history(data):
     return hist
 
 
+def lisser_vues(hist, data=()):
+    """Un compteur de vues ne baisse jamais : YouTube renvoie parfois un vieux chiffre (Moha, 03/12, « -48 vues »).
+    Affichage seulement : historique.json garde les chiffres bruts de YouTube."""
+    haut, res = {}, []
+    for h in hist:
+        ch = {}
+        for k, v in h["ch"].items():
+            haut[k] = max(haut.get(k, 0), v.get("views", 0))
+            ch[k] = {**v, "views": haut[k]}
+        res.append({**h, "ch": ch})
+    for d in data:
+        d["views"] = max(d["views"], haut.get(d["key"], 0))
+    return res
+
+
 def hist_json(hist):
     """Historique compact pour la page : [temps_ms, vues, abonnés, likes, commentaires] (total des chaînes)."""
     import json
@@ -406,8 +421,8 @@ def main():
     data = [collect(k, ch, ours) for k, ch in cfg["channels"].items() if token_path(k).exists()]
     PENDING[:] = [(k, ch) for k, ch in cfg["channels"].items() if not token_path(k).exists()]
     # chaîne la plus populaire d'abord : vues, puis abonnés, puis likes
+    hist = lisser_vues(update_history(data), data)
     data.sort(key=lambda d: (d["views"], d["subs"], d["likes"]), reverse=True)
-    hist = update_history(data)
     if "--out" in sys.argv:  # mode en ligne (GitHub) : un seul fichier, pas de navigateur
         out = pathlib.Path(sys.argv[sys.argv.index("--out") + 1]).resolve()
         out.parent.mkdir(parents=True, exist_ok=True)
