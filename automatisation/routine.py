@@ -38,6 +38,8 @@ def main():
     p.add_argument("--test", action="store_true")
     p.add_argument("--sans-reponses", action="store_true")
     a = p.parse_args()
+    import production
+    debut = production.maintenant()
     cfg = load_config()
     ours = {c["id"] for c in cfg["channels"].values()}
     today = dt.date.today().isoformat()
@@ -82,6 +84,7 @@ def main():
     if not a.test:
         (ROOT / "votes").mkdir(exist_ok=True)
         (ROOT / "votes" / f"resume-{today}.md").write_text(text, encoding="utf-8")
+        production.noter_recolte(debut)  # ouvre les créneaux qui dépendent de la récolte (production.py)
 
 
 if __name__ == "__main__":
