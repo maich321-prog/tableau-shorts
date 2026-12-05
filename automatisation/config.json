@@ -113,7 +113,9 @@
   "quota": {
     "daily_units": 10000,
     "reply_cost": 50,
-    "max_replies_per_channel_per_run": 35
+    "max_replies_per_channel_per_run": 15,
+    "max_replies_per_day_total": 150,
+    "note_reponses": "Moha 04/12 : vidéos d'abord : réponses seulement le soir (reponses_soir.py, 22h30) avec le reste du quota, 150 max (7 500 unités) pour garder ~2 500 de réserve, arrêt au 1er refus de quota ; jour = jour du quota (minuit Pacifique ≈ 9h belge)"
   },
   "schedule": {
     "heure_belge": "18:00",

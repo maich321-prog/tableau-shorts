@@ -7,6 +7,7 @@ Coût : quelques unités de quota seulement (lecture).
 import base64
 import datetime as dt
 import html
+import json
 import pathlib
 import re
 import sys
@@ -274,13 +275,39 @@ def monet(d, color):
     return f'<div class="vote"><div class="ph"><span>💰 Objectif monétisation</span></div>{"".join(rows)}{note}</div>'
 
 
+def dernier_score(cle):
+    """Dernier score officiel d'une chaîne à score (ex. gorilles) : videos/<clé>/score/jour-N.json en local,
+    automatisation/scores/<clé>.json sur GitHub (envoyé par scores_en_ligne.py). None si absent."""
+    fs = list((ROOT / "videos" / cle / "score").glob("jour-*.json"))
+    f = max(fs, key=lambda p: int(re.sub(r"\D", "", p.stem) or 0)) if fs else HERE / "scores" / f"{cle}.json"
+    try:
+        return json.loads(f.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def compteur(d, lk):
+    """Ligne du bas de la carte : jamais le nombre de vidéos sous un autre nom (Moha, 05/12 : « 11 humains » faux)."""
+    k = d["key"]
+    if k == "gorilles":
+        s = dernier_score("gorilles")
+        if s and s.get("force") is not None:
+            return f'Force humaine · Jour {s.get("jour", "?")}', f'{s["force"]:,} / {s.get("objectif", 30000):,}'.replace(",", " ")
+    if k == "ile":
+        return "Habitants (1 + abonnés)", f'{d["subs"] + 1:,}'.replace(",", " ")
+    lab = lk.get("count", "Vidéos en ligne")
+    return (lab if lab in ("Villes visitées", "Jours", "Clips en ligne") else "Vidéos en ligne"), d["public"]
+
+
 def column(d):
     lk = LOOK[d["key"]]
     days = lk["days"]
     last_day = max([v["day"] for v in d["videos"] if v["day"] and v["privacy"] == "public"], default=0)
+    if not days:
+        clab, cval = compteur(d, lk)
     prog = (f'<div class="prog"><div class="ph"><span>Progression</span><b>Jour {last_day}/{days}</b></div>'
             f'<div class="bar thin"><i style="width:{100*last_day/days:.1f}%;background:linear-gradient(90deg,{lk["c"]},{lk["c2"]})"></i></div></div>'
-            if days else f'<div class="prog"><div class="ph"><span>{lk.get("count", "Vidéos en ligne")}</span><b>{d["public"]}</b></div></div>')
+            if days else f'<div class="prog"><div class="ph"><span>{html.escape(clab)}</span><b>{cval}</b></div></div>')
     logo = ROOT / lk["logo"]
     src = "data:image/png;base64," + base64.b64encode(logo.read_bytes()).decode() if logo.exists() else ""
     return f"""<section class="col" style="--c:{lk['c']};--c2:{lk['c2']}">

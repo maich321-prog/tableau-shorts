@@ -58,6 +58,20 @@ def main():
     ch = channel(a.channel)
     cfg = load_config()
     limit = a.max or cfg["quota"]["max_replies_per_channel_per_run"]
+    # Plafond global du jour (Moha 04/12) : le quota est partagé par toutes les chaînes ;
+    # les réponses ne doivent jamais empêcher un envoi de vidéo.
+    import datetime as dt
+    from zoneinfo import ZoneInfo
+    jour = dt.datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()  # le quota se remet à zéro à minuit Pacifique
+    bud_path = HERE / "quota_reponses.json"
+    bud = read_json(bud_path, {})
+    if bud.get("jour") != jour:
+        bud = {"jour": jour, "n": 0}
+    reste = cfg["quota"].get("max_replies_per_day_total", 60) - bud["n"]
+    if reste <= 0 and not a.dry_run:
+        print(f"{ch['name']} : plafond du jour atteint ({bud['n']} réponses), rien envoyé (quota gardé pour les vidéos).")
+        return
+    limit = min(limit, max(reste, 0)) if not a.dry_run else limit
 
     done_path = HERE / "replied.json"
     done = set(read_json(done_path, []))
@@ -83,11 +97,20 @@ def main():
         msg = pick_reply(c["id"], c["text"], ep)
         print(f"{'(test) ' if a.dry_run else ''}↳ « {c['text'][:60]} »  →  {msg}")
         if not a.dry_run:
-            yt.comments().insert(part="snippet", body={"snippet": {"parentId": c["id"], "textOriginal": msg}}).execute()
+            try:
+                yt.comments().insert(part="snippet", body={"snippet": {"parentId": c["id"], "textOriginal": msg}}).execute()
+            except Exception as e:
+                if "quota" in str(e).lower():
+                    print("QUOTA ÉPUISÉ : arrêt des réponses (les vidéos passent avant).")
+                    bud["n"] = 10**6  # plus rien aujourd'hui
+                    break
+                raise
             done.add(c["id"])
             sent += 1
     if not a.dry_run:
         write_json(done_path, sorted(done))
+        bud["n"] += sent
+        write_json(bud_path, bud)
     print(f"\n{ch['name']} : {sent} réponse(s) envoyée(s), {max(0, len(todo) - limit)} en attente (limite), "
           f"{len(skipped)} mis de côté pour Moha.")
     for c, r in skipped:
