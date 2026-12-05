@@ -70,7 +70,14 @@ jobs:
           # racine = page fusionnée « tableau de bord et programme » (en-ligne/, envoyée par le PC) ;
           # l'ancien tableau de bord n'est plus que dans l'onglet : interface/tableau.html (Moha, 05/12)
           mkdir -p site/interface
-          python automatisation/stats.py --out site/interface/tableau.html
+          # quota YouTube épuisé → on garde le dernier tableau en ligne au lieu de laisser le site sans mise à jour
+          if ! python automatisation/stats.py --out site/interface/tableau.html; then
+            echo "stats.py en échec : reprise du dernier tableau en ligne"
+            for u in https://maich321-prog.github.io/tableau-shorts/interface/tableau.html https://maich321-prog.github.io/tableau-shorts/; do
+              curl -sfL "$u" -o site/interface/tableau.html && grep -q 'id="ch-data"' site/interface/tableau.html && break
+            done
+            grep -q 'id="ch-data"' site/interface/tableau.html
+          fi
           cp automatisation/icones/* site/interface/
           cp en-ligne/* site/
 
