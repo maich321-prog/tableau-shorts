@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chaînes · tableau de bord et programme</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="app-180.png">
+<meta name="theme-color" content="#0b0d12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mes chaînes">
+
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAWFUlEQVR4nNVbCZRUxbn+qu7t28t0z8IwwCiLDjKAgAjihgtL4kqMWyaiYhZiNEejSTSaGE/eODHqi4mJGk3yEjWJxmeEA1E0cUUlEiWCKCqI7IvAzDBr9/R2762qd/663T09M90NxgR4NaemZ+6trlv//v1/1QX2ozU0NBjU8f+kfZL1spJ3Gxs5muiPJkm/r2t8rLx5554J8Xh8rOs6Q5mUlr5xkJvBmGOavhazLLRx1MixH9zXdGFX5hZrbGxkTU3e+j8RAxoaGoyFCxcK+vuiL911eizWdWW8p+cMO20Pc10BKQSUUpkp6PNgNO/ZjDFww4BpGrAsqzUULnu1PFL10OLHbnnZo2WBsXDhF0WxGQa07BcuufLO+vb26N3dHR3n98RiSCXjkNJVANOTsX0o0IFqKvdbcc5NHgiGEI5EUF5R+UJlZeXNix699b18geY31v/CjBmN5rJlTe7nL22c297e/puOvW0ViZ5uyThTnBucMcbUQZN46UYCUUopKaVUSrJgKMIHDa5JVFfXXP/Mk7c9nKWt73fyWnbAOXP/69qO1r0PtOzeQRO6hmGYnrofuk2bAWP6k9bquC6UkoIxbgw9bCSqawb/4LkFP76rPxNY9o+sipw3t/GLe1tbnty9Y6swTINm5IeowDWxhsEhiWDHRSqV1p8+n4mhQ6qRTtuwbUcJIUTtiCPM6pqarz+34McP5ZsDo1+NjY28qalJXXLV3XU7t25/d9f2LSHO9W39+1BrJA+Stm07iPXE4bcs1NQMwrj6I3Dc1PE4+cTJqKoqxyXzbkYqbYNzpoQr5OEj68TwEaOmLfzD9z/IRgczf969e5rva29tCStFno6bOETVnnGGtG1j1MhazG04G0ePH41JE47CkJpBuTHPvfgPtLZ1YFBlBYQU2l+3tTZb/oD/V4yx05oywufk8YkTDVfceXK0u3tOoqdTGEaW+EOsMyLeU0rLNBCN9uC4Y8fjMzNP0MST7ZPaCyGx/B+roaQktwiixeDcSCaiIhaNnvr5ebefhaYmSf6AAwv1hO3d7d+MdXfRE8iL6skOpU5NChduohsynUA8mcKu3a1Y9PRSpNIOvDUDluUjlcfb76yD5fNBZGih+5wbKtrVoaKd7dfRfEOGrFNaDa5pXBBe/frLW3fv3DaYMRBqOsRsnwFKwAqEUHv6lxCsORKThrqYe0oNjpt0pB7hCMBnELMYdu1qxsyz5muHSI4yr5FwWe3ho+ITpk8/8vd3fW2v9gEt27ccY6fTg6VwlGn6+CEV8hiDz2cg1tmF4WffgFlfOAdzRgPHH+7djqcVnv9Q4pUNAldN55g83MSqd9ejo6NbO0Lh9mIfjWGEKx3HKWvbufs4AM9rBiQSsbGO45CqCAllHjxo27cRtCUptrR04qgxdbhp3gk4Z6qAZQJCMLyyQWLJBxK7uwEy5p+86OL28xnWvPMeXEGEE2TrpYXkqhiTtp3m6VRyXI4BwpVDhet4flHKfaVI/5mWTSsoueFebG9v70L1oArcdMN8fOPrl6BmcJUeuGqHwqJ3XKxvUfCbQJmldRvCDOD6OxZj59K/orw8nJF+njCV0o8Qrkt9GF3SDJBSWkqRs5BQZP4HQQHIcWUtrzsag8/nw+WXfg7funYe6sccoa9vaBFY9K7Eyu3k3YGwBUgFuC4xQMEfZOhs70BLaxuCFYO10+zfPKeqabVyDNDw3rt9wDM7CtCk6vFE0kuuGDB75on47rfn48QTjtFjtm3fhV8++CdsrP4CzOojETQEqTLyzFszj7TeoKzQMLRGFKYle92j2ewzQ7YfgMY512iOMPuu3W04/riJ+Nl/fw+RSJkGNtSa21rx2KPP4HePLERzSxtmffdihHyAk/YwQX4jDSCapfQkrIksREs/Gs3c9byf/yh251zHZoKwBGUPP3wIzj17Bm6+4UqMHj1Cj5NC4u3XtuOn9/0Ozyx/FpXl5aiurvTUXbCSdGkVL0FL/+tm/q1/twZkkxU9NYB0Oo2ueBLBYAAnTJuIC88/A+edOxu1tTWZb5DkGDYvVWh9YRiuO/52TK2ZhftfvU07Lk/KXi+mATqEl9Lm3HVZgAH/Jh9A8xPhJOGOzrhmBPUjRh2OKy47DRddcCZOOvHY3PhYq0DLewp2lEEKpf8OVfjgSoWZo8/A395fgA9b1lAMA2m31vABDNBYyaONyRK09L1u9i66L+z8NLZtmhzd3TEMH16L666Zh7a2TkydMgFzzp2FqspyPa4nnsCK1z9AZfNkRLcZsOPewgi4mQFAumTPAg4MBMwQlKQSHNNmQL0Q0+l6IQjdd5wHjQcwwGv/ugaQ96WJ4/EEbNvGiOG1eOS3d2La1El9xr275kM8teQlLH7mebgdFu65YAFMv4IZ6H2uFHnaKknqnkQ1UeTkipiA1oIBSVz/1vea+Wk0IGvjVCTt7OzWsXzKsRNw2dzz8IWLz0FVhSdtak//bSke/v0CrFr1PqLdcRgW1NjaCcy0ehc/YKmaAb2OzbN/D6sVMgHtA7zx1FhhDSjlBJG9UYgJ2ScqL4Rxrp1aZ1cc5eEwPnfuTMy77AKcfdYMHd6orVmxFrFYHB9+tBnf/d5dcF0X5VURDB5chUQ6ziht1TXWIk0vlueVPfM8fX8O5O55Y9kn9gHo4zn7fpExFgdD2iQRM6bVPJ5MsuGHDSu/4rIL+OWXno9jJx+dHd7z2oq3rEUbl1mvLl+hy1RE6Mh59TAtE4mPexBf2REHlynOmE9KlBdngCdVDh5jTDlKolJKxb0ooApGAQaeYlBxKBWGUv5/EQeoPHYxZlnmhkDAv7m9vdMvhFCzZ053r7l6Xs3RR485eeiQwSQK1tnVjaefeslZunLFys0N7kTrtFDNEWccq6iQTEyj2K710uQs+tSuLVtue+vDivLKGiXUrOIMUEpysMpw1fv+oLmHG/6zlUSZRuz9avIZJM+ssqodoSBf7RrGia4UR2bjQn8691cDGKHkZDI1pSeWmHLK9Gm44vILtTcP+DWUxsaNW/G/Ty7B4qdfwEfvbPQNu3j0rEmTToOzNwU7lfYenLMsxXjAgP+4qklOEJPa29o8ey6uAYxsuq1r7/Rkjw3HTsLw/FRGxfswi5FiJLrb6uNxt94MOZl4WcRW9kcDmMbbAmWhkPrTH36hpp9MKbTXXl/+Fh59fDF//oVlaGvvRLi8DIMGVSBcFVJOwqbvMZbdncstgUHSrpLrKvhIYpJUt2jVWfsAvQtBuaGkf/k+naDKjPW+OSCvLaEBGKAB9ERKLNrbO6iWwAjYLFz0Vzz+xFN4c8VqHe4ikTAGE0yFghNPw3VcJpXQMbxfNcYzKM4o+2RKEqrJeP+iDMh5dhqrtaEkEPLm0mP3jQT7MwCF4ycZFvm+G2/+EfyWiZUr19D+GyLhMvBIUDs4SjsVz6yI+K+v0aoLMID8QTZT02NVCQYoSO3svJ6VLfUCJpADQvvGAUUYoHI4IA+UKIVQ0I/VH2xG2pYIhSuRIsDTk8m1FdXigPIQz+XaRCD1ghqQATY53CFLM8CTbHZsb6wvpgH7RoJ0HcU0QA7gkMGAWFris/VBnF5ngIpm1BgML6vmwNsfS7y4VcKipSrFhJSsFAM8DdCJKyNLKWkCLOcOiW+8FAMIQVLkoLE6cSjgA/YzF1B5xCucOdrAwst84D66VaBgzIBvPmXjoWWKV0JpsxBFTIBAkleqBs9Kt7QG6PhOJGlkV0hLe9efZVXv2IJz7q8PYAywhcJF46h4IRDtVLr4mN9cBRUJMXbFZCP+h+XGBjNkDlFSHq5og7a/CmSwvYQSPr+xPuD4fUqgvpQGkAxDVmCr6WNRwBwvJawiGqD3QbgVavWZ7GNwNkpJVZ0hhu0HEkSBKJA5gkAScwCT0tz+i6Uxrj4xIHycdzGOiAY9GpYN1AAvuRGKccQMw7BkaQ0gPjKDmQmDI6oTPk9rKOp7uXGOAd6hDQZuUzIqAPtTVIRUH17R5Eyo3ny773wMAoilWHnaTc9KdqUQ8pygV+ArZAKONNNx+6QeEdNzltAARhoQTXZPSKWokmuD68KIZKY/BG769ea1t28imOE34NqJ4Ym0M9zkbl5ekL+ET4IEVVZqVHGUxRgAYgCoTkmiIQcoBCMcUIgB2gS01DUK2jcQ0pkijdX1AO4LlcFOcLTt2oZo8wakY7uh3BSYGUTZsIlwO9qVwbk0ObgjCjjBf00DpCayKAN0WVqfHGEKvWGwEAPIreviBhTX/5bSgMx9ygio3kB446Nlj8Pe9EfUV63DqUd0YdRIB0G/QjTOsKU5gHc7Q2x9DzNk3EB1VcCbI6+C0i/XQWkNyEZFAiulGEDXdbzKeO0MEBoQhbQ7Yl4ozTyrZBSgiKIETIOjJ25jy1NfxSWnfoj5TRJTxiqYYQMwyjJkOICbRDJq4821Zfj1Qgd/edVEOFKBgN+EK7xNkRyNcj+RIMi+6Avk7mVxBkBkTotldmJLaYAH5r1wVAwJUggVSiESDKClLYr6oa14pLEHJx7PADEUrjULduhkMGsUYIQAEQVSm2CZr2P2Scsw++QEFr8UxjfvbEN3rBLlkQAcjWE+AQ5QWYbRF7M+oD9N+j5pAO2paifAyQHuiwHeWM3Ugj7AlQ6qgtV48v3/weARr+DZByKoKk8hxa6Ab+T1MEO0d8ChJJ0HEDBNH8DOAtTVcGPvQuz+CS466wWMryvHnGs70dJdhXCZHzYJMu95fOAKC3SZZUDJzhSYQdGfHGBWC4p1r9ajuNLRpW8ngsrMcqzYsQxr1E1Y8ksDlSEJu+peBMY8CCMwHBBdgNsOZjgwLT/A4vp/yCjMyDHwj/szUtZNGF/Xg2fvNxHydcG2XfBcbtGfAUoV78QAV0AV7oo+I6bqDFjBJVaVf61wtQ9QWV8woEO5wYj1cnmwcnk2ve3tCkxyJNIJLNx2Cx76IVBdIeDU3A2rdj7gtAIqBR1ljTDe+McqfOfbt2LPrr2AEYQivooewI0icGQTUoHrcPS4bvz8BgNd3TEN3clRD2CAKvqTjQJCa0GBzkgDkrYbctzURCeWHpaRsjaDgl0InkraYxPpnroB0nc96T+/aRFmfuYdTJ8mkfZdCqv2y4CzB2CEx7nn2bkfq1avxb33/RItre0grK5NmAoRBMLcNgRG3QrbPRXz5sQxe5qL7m4bVKQqYAKqsPS1ZycVF0U7aYftSL8UTp1IudX7Un8pJJe2O8Jx0of11wByMsl0Cu/3LMDVF1DIrIZ52PWAiHuE9TPZYNAP0z8IpknuLN+ZkPemgqIPbNh3wCyGKy8A3HQqk3312xlS2XS4CA5QLjGBFXaCnKRHvow8m5Yw04wpEgZJm3JPI7CSw10KfsOPLR1bUD1iLY4bIyGtWTDI4bl0fmngAXBKuqgsT58DGo0XMZgVJ0O1TcasqWswtMZC0qYaBy+gAYW62rcG6O4hGsrCiqt+Xvf2ufpWecg/mLCwvWsj6o/qhhkyIEInlTjTzRAIeIVf0gQq33lz5zNdgBkRCP80DK22UT8KSKVELqnjnhTzSkgFTMCLAKUZkKtu5hVESjJA9eKA3i61A+xI78bIYTZgBMD8dDhi4EFvqlJJkcLKtz+AwRRee30lTKMcZiDQjwmZuqxVB+ZnGDkMcFwJZnjqaeoh3NDnYwpBYWo0IXl24Q7MbzRIJABMTMru3pC5uGR/BUyAJtCxOLPbo1Fh5jn0IxTSbgIhvVVmAiyYSUt759LVUZ+JeKwLi5cshQDHDd+/G7v2tOEr8y7EkXWjPZ+Rg8DkMMN6jpDfwwGM4icyGuDzWa0EJHTW188Z0sMsCPiZixATRboLP0kps2FBh0+kr3hX5MipeqkYfAj2dhXSJhDmNeiO09JsQMY84vPQi64rOi7KIpW4/YfX4rNnnoYZp56AHzXdi6MmnYmvXHkD4om0rlPmdpEIN0iF7riCz7JgmYGWnAYEI4M20Bk8L0HpTRdJumWGwgObA1i0ywIJtb81ajkxoMPh8IcAZ20U7h0bvC8XGkx0uQBPc3TKPfjNx1/tM8AyfNgWbUFkdxhwe6BSmwCcVcAEKN6nceXX5uHKr12uv7t69Vr84r6HEY1GEQiE9BazpzgKLL0BMs2w9WPFwuEwApHyj3IMmDjp7DVb1r7eyblRpWtqeuOhl7h1UQNruoyC74Zkr1H5LGQqqA4bqiU9YMH9v8T8HDbi+DD+aj/CgBQ43llvIB3jMH1/1/C2WJN2PKcVU6ceg8f+eD8gEl6Y09L3QTodMOx/YnuzX23YyYyRYyqSw48a/7Z+Hh0db/pWfbSiunZpqKxSSZfOXPZGAfoJcIkKn0TElCj39e3Za2VGZt+dIlWIA8ESPUBq4O1uBXi4T7cQQWUohHWbFVasKwN3/q6xPaE+r3oyUBOoa7OweyDSsWzhwRtvlMPteAkMH+Fvb/hkNFWphgytXf6zmz/XTKfkOdCgJ6oeOubBQUNGMde1tafLT46oNE6nNSg7E7Jfz17LL0dnSmIle25u0a9TJUdCSAMPLCQWJSF2/SRzcr/0+0nEiOyRHE0890M5bWB770E67seDT6YwYtRoVlNb9wCNf+01cE7vBhEnFj9y/WtDauteCUcGGcK1s0cUDkonUFNRzrH4ZYUlSyPwG88jve0uwJc5S1RAE/o0RU7GAngAqc03wBfcgHseNcW6HZXG6KPGrHritzc+CzRyenOkNxdQig0fPfW6EXVT0oLOp3ilx4N3QpwOPvpNXH2Hi/UbK+BP3oPUllsAFgDMioyaUylK9O2kJWY1lEghuX4+gsZTeH5phfrhg0k1eeoJ8rCRk65hjMmGhnXazw14Zebzl/94/ub1bz68ad3rruUvI4sesBN7oBppczwhMWKIwNP3G5g4rlsnNoTtCd4SwsuIL2ce5PDcjhfB9/4cZmADnnulQl387S53xJjTfeOPOeU7Tz/eeG/+a3Qs/4HZF4rmzL3tlm0b3rpzy/o3FDdMaRg+wzt8eGCbjkIGMUGhskzgpzea+PKcHsDHAD4Zrn+aRnjgZYDo1qHOtP8JYD1S8YBW+9t+lWB140/h4yZOv2vJE00/KPrSVLbNmDHDXLZsmXvevLuu+njz2/dt37QqEO9pF4ZpwTA0gs6V1g5UMwzAdhSScYnZJ3HMvwCYNSWJwwanAYt8NlWZlBfnm/3quTd98jd/TmLdjgrjmCkniLoxx9/0lz/d+otC7w6yQg/MDpz7jYemNO987549O9fOamvejERPF3lqyRiXA/b9/sPNeyWOjtd55+GG1DDUH8E1tg8GFKI9Cls+lmzTDhjRZAWGjxqN+rET3hg84uibnvz1tW/s94uT2db7BYaG+ffN2du86arOjp0z4rH2ilQyBtdOZc7kHlhGkDZQSzt08lTpN0VoDZblRyRCR2oH9QytHbF8yLDRv3vioRsXU8gtRjz2tfrs63TZ4Hv9HW8Obd666thYbO84J5UcJqXrnZM5CI0QTLYb3LQtf7A1XDboo2F109796fdO3d2Phk/nwBoaFhgUN/8dCz9ATb8Ntz8D/w8Snp9NRTVVXAAAAABJRU5ErkJggg==">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Archivo+Narrow:wght@500;600&display=swap">
+<style>
+/* Interface unique (Moha, 05/12) : deux onglets, Tableau de bord (par défaut) et Programme, même palette sombre que le Programme. */
+:root{--bg:#0d1017; --panel:#151a24; --ink:#eef1f7; --mut:#97a0b3; --line:#3a4459; --now:#fb7185; --hl:#e2e8f0;
+  --display:"Archivo",system-ui,sans-serif; --body:"Archivo",system-ui,sans-serif; --data:"Archivo Narrow","Archivo",system-ui,sans-serif;
+  color-scheme:dark; /* page toujours en thème sombre (demande de Moha) */}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.onglets{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.onglets-in{max-width:1150px;margin:0 auto;padding:10px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.onglets .marque{font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:-.2px;margin-right:auto;white-space:nowrap}
+.onglets .marque span{color:var(--mut);font-weight:600}
+.onglets [role=tablist]{display:inline-flex;gap:4px;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:99px}
+.onglets button{font:700 15px var(--body);color:#c3cad8;background:transparent;border:0;border-radius:99px;padding:9px 20px;min-height:40px;cursor:pointer;transition:background .18s,color .18s}
+.onglets button:hover{color:var(--ink)}
+.onglets button[aria-selected=true]{background:var(--hl);color:var(--bg)}
+.onglets button:focus-visible{outline:2px solid var(--now);outline-offset:2px}
+.vue[hidden]{display:none}
+#v-programme .wrap>*,#v-programme section{min-width:0} /* la frise défile dans son cadre au lieu d'élargir la page */
+html{overflow-x:clip}
+.vue{animation:apparait .18s ease-out}
+@keyframes apparait{from{opacity:.4}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.vue{animation:none}.onglets button{transition:none}}
+@media (max-width:600px){.onglets .marque{width:100%}.onglets [role=tablist]{width:100%}.onglets button{flex:1;padding:9px 8px}}
+
+/* ---- Onglet Programme (règles d'origine, limitées à cet onglet) ---- */
+#v-programme .wrap{max-width:1080px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px}
+#v-programme h1{font-family:var(--display);font-weight:800;font-size:clamp(26px,4vw,38px);letter-spacing:-.5px;margin:0;text-wrap:balance}
+#v-programme .lead{color:var(--mut);margin:4px 0 0;max-width:62ch}
+#v-programme .rule{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#v-programme .big{font-family:var(--display);font-weight:800;font-size:44px;line-height:1;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+#v-programme .rule p{margin:0;min-width:0;flex:1 1 260px}
+#v-programme .rule b{font-weight:700}
+#v-programme h2{font-family:var(--display);font-size:13px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+#v-programme .frise{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px 10px;overflow-x:auto}
+#v-programme .grid{min-width:780px;display:grid;grid-template-columns:170px 1fr;row-gap:2px}
+#v-programme .name{font-weight:700;font-size:14px;padding:9px 10px 9px 0;display:flex;align-items:center;gap:8px;white-space:nowrap}
+#v-programme .ico{flex:none;width:34px;text-align:left;font-size:13px}
+#v-programme .dot.libre{box-shadow:0 0 0 2px var(--panel),0 0 0 4px #22d3ee}
+#v-programme .lg-lib{width:18px;height:12px;border-radius:99px;background:var(--hl);box-shadow:0 0 0 2px var(--panel),0 0 0 4px #22d3ee;margin:0 4px}
+#v-programme .name i{width:10px;height:10px;border-radius:50%;flex:none}
+#v-programme .track{position:relative;border-top:1px solid var(--line)}
+#v-programme .track.head{border:0;height:22px}
+#v-programme .tick{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line)}
+#v-programme .tlab{position:absolute;top:2px;transform:translateX(-50%);font-family:var(--data);font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+#v-programme .dot{position:absolute;top:50%;transform:translate(-50%,-50%);height:22px;min-width:22px;padding:0 7px;border-radius:99px;color:#0b0d12;font-family:var(--data);font-weight:600;font-size:12px;display:flex;align-items:center;justify-content:center;white-space:nowrap;box-shadow:0 0 0 2px var(--panel)}
+#v-programme .dot.extra{background:transparent!important;color:var(--ink);border:2px solid currentColor}
+#v-programme .now{position:absolute;top:0;bottom:0;width:2px;background:var(--now);border-radius:2px}
+#v-programme .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:8px}
+#v-programme .legend span{display:flex;align-items:center;gap:6px}
+#v-programme .lg-reg{width:18px;height:12px;border-radius:99px;background:var(--hl)}
+#v-programme .lg-ext{width:18px;height:12px;border-radius:99px;border:2px solid var(--hl)}
+#v-programme .lg-now{width:2px;height:14px;background:var(--now)}
+#v-programme table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#v-programme .tbl{overflow-x:auto}
+#v-programme th,#v-programme td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+#v-programme th{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut);font-weight:700}
+#v-programme td.h{font-family:var(--data);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+#v-programme tr:last-child td{border-bottom:0}
+#v-programme .tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+#v-programme .note{color:var(--mut);font-size:13px;margin:0}
+#v-programme .grid{grid-template-columns:310px 1fr;padding-bottom:6px}
+#v-programme .grid > .track:last-child{border-bottom:1px solid var(--line)}
+#v-programme .frise{overflow-y:visible}
+#v-programme .track:not(.head){overflow:visible}
+#v-programme .name .nm{overflow:hidden;text-overflow:ellipsis;min-width:0}
+#v-programme .lim{flex:none;font-family:var(--data);font-size:11px;font-weight:600;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:0 6px;margin-left:2px}
+#v-programme .nmcell{white-space:nowrap}
+#v-programme .grp{grid-column:1 / -1;font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut);padding:14px 0 4px}
+#v-programme .grp-line{display:none}
+#v-programme .grp-row td{font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut);background:var(--bg)}
+#v-programme .seg{display:inline-flex;gap:4px;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:99px;margin-bottom:12px}
+#v-programme .seg button{font:600 14px var(--body);color:var(--mut);background:transparent;border:0;border-radius:99px;padding:7px 16px;cursor:pointer}
+#v-programme .seg button[aria-selected="true"]{background:var(--hl);color:var(--bg)}
+#v-programme .seg button:focus-visible{outline:2px solid var(--now);outline-offset:2px}
+</style></head><body>
+<header class="onglets"><div class="onglets-in">
+  <div class="marque">17 chaînes <span>· Shorts</span></div>
+  <div role="tablist" aria-label="Vue">
+    <button type="button" role="tab" id="o-tableau" aria-controls="v-tableau" aria-selected="true">Tableau de bord</button>
+    <button type="button" role="tab" id="o-programme" aria-controls="v-programme" aria-selected="false">Programme</button>
+  </div>
+</div></header>
+<div id="v-tableau" class="vue" role="tabpanel" aria-labelledby="o-tableau">
+<!--TABLEAU-->
+<style>#v-tableau .cadre{display:block;width:100%;height:calc(100vh - var(--hh,58px));height:calc(100dvh - var(--hh,58px));border:0;background:#0b0d12}</style>
+<iframe class="cadre" src="interface/tableau.html" title="Tableau de bord des Shorts"></iframe>
+<script>{const hh=()=>{const h=document.querySelector('.onglets');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')};hh();addEventListener('resize',hh)}</script>
+<!--FIN TABLEAU-->
+</div>
+<div id="v-programme" class="vue" role="tabpanel" aria-labelledby="o-programme" hidden>
+<div class="wrap">
+  <header>
+    <h1>Horaires des <span id="nb-ch"></span> chaînes</h1>
+    <p class="lead">À quelle heure chaque chaîne publie son Short, en heure belge. « Aujourd'hui » montre l'état réel de chaque Short (lu sur YouTube).</p>
+  </header>
+
+  <section class="rule" aria-label="Règle de publication">
+    <div class="big">20:00</div>
+    <p><b>Chaque chaîne publie à 20h</b>, heure belge (19h au Royaume-Uni, 14h sur la côte est des USA). Villes, Explications, Gorilles, Island Of One et Ten Thousand Slices publient aussi à 13h (midi au Royaume-Uni). Les 6 chaînes de clipping (Straight Talk Cuts, Game Time Cuts, App Lab Clips, Daily Discipline Cuts, Big Screen Cuts, Creator Story Cuts) publient 5 fois par jour (13h, 15h, 17h, 19h, 20h). Récoltes 12h et 18h (les chaînes fabriquent et programment seules), vérification 20h.</p>
+  </section>
+
+  <section>
+    <div class="seg" role="tablist" aria-label="Programme à afficher">
+      <button type="button" id="b-hier" role="tab" data-m="hier">Hier</button>
+      <button type="button" id="b-auj" role="tab" data-m="auj">Aujourd'hui</button>
+      <button type="button" id="b-dem" role="tab" data-m="dem">Demain</button>
+      <button type="button" id="b-normal" role="tab" data-m="normal">Normal</button>
+    </div>
+    <h2 id="titre-frise">Programme normal, heure par heure</h2>
+    <div class="frise"><div class="grid" id="grid"></div>
+      <div class="legend">
+        <span id="lg-auj"><span style="display:inline-flex;gap:14px;flex-wrap:wrap"><span><i class="lg-reg" style="background:#4ade80"></i>sorti</span><span><i class="lg-reg" style="background:#fbbf24"></i>programmé</span><span><i class="lg-ext" style="border-color:#6b7280"></i>pas encore prêt</span><span>· x/y = Shorts sortis aujourd'hui</span></span></span>
+        <span id="lg-norm"><i class="lg-reg"></i>Short prévu au programme</span>
+        <span><i class="lg-reg" style="background:#38bdf8"></i>récolte / vérification de Claude (survole la bulle pour le détail)</span>
+        <span><i class="lg-lib"></i>⚡ contour bleu : fabricable n'importe quand (PRODUIT ; Slices et Endless Drop : le 13h dès la veille à 18h)</span>
+        <span>🌾 sans contour : attend la récolte (12h ou 18h)</span>
+        <span><i class="lg-now"></i>maintenant</span>
+      </div>
+    </div>
+  </section>
+  <p class="note">Source : YouTube (automatisation/statut_horaires.py), mis à jour à chaque récolte et vérification. Straight Talk Cuts soumet chaque clip à Content Rewards 2 minutes après sa sortie.</p>
+</div>
+</div>
+<script>
+// Onglets (Moha, 05/12) : Tableau de bord à l'ouverture ; #programme dans le lien ouvre le Programme. Rien n'est rechargé.
+{
+  const O = {tableau: document.getElementById("o-tableau"), programme: document.getElementById("o-programme")};
+  const V = {tableau: document.getElementById("v-tableau"), programme: document.getElementById("v-programme")};
+  function montre(n, haut){
+    for (const k in O) { const on = k === n; O[k].setAttribute("aria-selected", String(on)); O[k].tabIndex = on ? 0 : -1; V[k].hidden = !on; }
+    if (haut) window.scrollTo({top: 0});
+  }
+  const lien = h => { try { history.replaceState(null, "", location.href.split("#")[0] + h); } catch (e) {} }; // lien partageable, sans recharger
+  O.tableau.addEventListener("click", () => { montre("tableau", true); if (location.hash === "#programme") lien(""); });
+  O.programme.addEventListener("click", () => { montre("programme", true); lien("#programme"); });
+  document.querySelector(".onglets [role=tablist]").addEventListener("keydown", e => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    const n = O.tableau.getAttribute("aria-selected") === "true" ? "programme" : "tableau"; O[n].click(); O[n].focus();
+  });
+  const route = () => montre(location.hash === "#programme" ? "programme" : "tableau", false);
+  window.addEventListener("hashchange", route); route();
+}
+</script>
+<script>
+/*STATUT*/const STATUT = {"date": "05/12", "maj": "22:40", "ch": {"malik": [["20:00", "sorti"]], "jace": [["20:00", "sorti"]], "kai": [["20:00", "sorti"]], "villes": [["13:00", "sorti"], ["20:00", "sorti"]], "explications": [["13:00", "sorti"], ["20:00", "sorti"]], "gorilles": [["13:00", "sorti"], ["20:00", "sorti"]], "clipping": [["13:00", "sorti"], ["15:00", "sorti"], ["17:00", "sorti"], ["19:00", "sorti"], ["20:00", "sorti"]], "ile": [["13:00", "sorti"], ["20:00", "sorti"]], "slices": [["13:00", "sorti"], ["20:00", "sorti"]], "sport": [["13:00", "sorti"], ["15:00", "sorti"], ["17:00", "sorti"], ["19:00", "sorti"], ["20:00", "sorti"]], "tech": [["13:00", "sorti"], ["15:00", "sorti"], ["17:00", "sorti"], ["19:00", "sorti"], ["20:00", "sorti"]], "discipline": [["13:00", "sorti"], ["15:00", "sorti"], ["17:00", "sorti"], ["19:00", "sorti"], ["20:00", "sorti"]], "ecran": [["13:00", "sorti"], ["15:00", "sorti"], ["17:00", "sorti"], ["19:00", "sorti"], ["20:00", "sorti"]], "createurs": [["13:00", "sorti"], ["15:00", "sorti"], ["17:00", "sorti"], ["19:00", "sorti"], ["20:00", "sorti"]], "boucle": [["13:00", "sorti"], ["20:00", "sorti"]], "doer": [["13:00", "sorti"], ["20:00", "sorti"]], "cuillere": [["20:00", "sorti"]]}, "plan": {}, "date2": "06/12", "ch2": {"malik": [], "jace": [], "kai": [], "villes": [], "explications": [], "gorilles": [], "clipping": [], "ile": [], "slices": [], "sport": [], "tech": [], "discipline": [], "ecran": [], "createurs": [], "boucle": [], "doer": [], "cuillere": []}, "date0": "04/12", "ch0": {"malik": [["21:44", "sorti"]], "jace": [["20:00", "sorti"]], "kai": [["20:00", "sorti"]], "villes": [["13:00", "sorti"], ["20:00", "sorti"]], "explications": [["13:00", "sorti"], ["20:00", "sorti"]], "gorilles": [["13:00", "sorti"], ["20:00", "sorti"]], "clipping": [["13:00", "sorti"], ["15:00", "sorti"], ["17:00", "sorti"], ["19:00", "sorti"], ["20:00", "sorti"]], "ile": [["13:00", "sorti"], ["20:00", "sorti"]], "slices": [["13:00", "sorti"], ["20:00", "sorti"]], "sport": [["13:00", "sorti"], ["15:00", "sorti"], ["17:00", "sorti"], ["19:00", "sorti"], ["20:00", "sorti"]], "tech": [["13:00", "sorti"], ["15:00", "sorti"], ["17:00", "sorti"], ["19:00", "sorti"], ["20:00", "sorti"]], "discipline": [["13:00", "sorti"], ["15:00", "sorti"], ["17:00", "sorti"], ["19:00", "sorti"], ["20:00", "sorti"]], "ecran": [["13:00", "sorti"], ["15:00", "sorti"], ["17:00", "sorti"], ["19:00", "sorti"], ["20:00", "sorti"]], "createurs": [["13:00", "sorti"], ["15:00", "sorti"], ["17:00", "sorti"], ["19:00", "sorti"], ["20:00", "sorti"]], "boucle": [["13:00", "sorti"], ["20:00", "sorti"]], "doer": [["13:00", "sorti"], ["20:00", "sorti"]], "cuillere": [["21:53", "sorti"]]}, "plan0": {}};/*FIN STATUT*/
+// k = clé de la chaîne (config.json). Numéro affiché = place dans cette liste = numéro de la discussion (Moha, 04/12) : ne pas changer l'ordre sans renommer les discussions. Ordre (Moha, 02/12) : sans contour bleu, puis mixtes, puis contour bleu.
+const N5 = ["13:00","15:00","17:00","19:00","20:00"];
+const CH = [
+  {k:"malik", n:"Fight For Mama", lim:"30 j", norm:["20:00"]},
+  {k:"jace", n:"$25K Or Nothing", lim:"60 j", norm:["20:00"]},
+  {k:"kai", n:"Zero To Million Kai", lim:"90 j", norm:["20:00"]},
+  {k:"cuillere", n:"Tiny Spoon City", lim:"Day X", norm:["20:00"]},
+  {k:"gorilles", n:"30K Humans vs Gorillas", lim:"roi", norm:["13:00","20:00"]},
+  {k:"ile", n:"Island Of One", lim:"bateau", norm:["13:00","20:00"]},
+  {k:"slices", t:"mixte", n:"Ten Thousand Slices", norm:["13:00","20:00"]},
+  {k:"boucle", t:"mixte", n:"Endless Drop", norm:["13:00","20:00"]},
+  {k:"explications", t:"libre", n:"I Never Knew That", norm:["13:00","20:00"]},
+  {k:"villes", t:"libre", n:"Strange Rule Towns", lim:"vote", norm:["13:00","20:00"]},
+  {k:"doer", t:"libre", n:"Overthinker vs Doer", norm:["13:00","20:00"]},
+  {k:"clipping", t:"libre", n:"Straight Talk Cuts", norm:N5},
+  {k:"sport", t:"libre", n:"Game Time Cuts", norm:N5},
+  {k:"tech", t:"libre", n:"App Lab Clips", norm:N5},
+  {k:"discipline", t:"libre", n:"Daily Discipline Cuts", norm:N5},
+  {k:"ecran", t:"libre", n:"Big Screen Cuts", norm:N5},
+  {k:"createurs", t:"libre", n:"Creator Story Cuts", norm:N5},
+];
+// Type (Moha, 02/12, même règle que production_regles.json) : libre = fabricable n'importe quand (PRODUIT) ; mixte = 13h dès la veille au soir ; sinon = attend la récolte
+const libre = (c, h) => c.t === "libre" || (c.t === "mixte" && hh(h) < 15);
+const ICO = c => c.t === "libre" ? ["⚡", "Fabricable n'importe quand (PRODUIT)"] : c.t === "mixte" ? ["⚡🌾", "13h : dès la récolte de 18h la veille · 20h : attend la récolte de 18h"] : ["🌾", "Attend la récolte (12h pour le 13h, 18h pour le 20h)"];
+document.getElementById("nb-ch").textContent = CH.length; // nombre de chaînes (Moha, 02/12)
+// Couleurs = état du Short (Moha, 01/12) : vert = sorti, orange = programmé, gris = prévu mais pas encore prêt
+const COL = {sorti:"#4ade80", "programmé":"#fbbf24", attente:"#6b7280", plan:"#cbd5e1"};
+const START = 8, END = 24; // de 8h à minuit
+const pos = t => { let [h,m] = t.split(":").map(Number); if (h < START) h += 24; return Math.min(100, ((h + m/60) - START) / (END - START) * 100); };
+const grid = document.getElementById("grid");
+const ticks = () => { let s = ""; for (let h = START; h <= END; h += 2) s += `<span class="tick" style="left:${(h-START)/(END-START)*100}%"></span>`; return s; };
+const hh = t => +t.slice(0,2);
+// Shorts du jour d'une chaîne : chaque créneau prévu reçoit le Short réel de la même heure (± 1 h) ; les autres Shorts réels s'ajoutent.
+function jour(c, dem, hier){
+  // Un Short « programmé » dont l'heure est passée est sorti tout seul (c'est YouTube qui le publie) → vert, même sans rafraîchir
+  const now = new Date(), nowHM = String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+  const auj = !dem && !hier && String(now.getDate()).padStart(2,"0")+"/"+String(now.getMonth()+1).padStart(2,"0") === STATUT.date;
+  const src = (hier ? STATUT.ch0 : dem ? STATUT.ch2 : STATUT.ch) || {};
+  const reels = (src[c.k] || []).map(x => ({h:x[0], e: (x[1] === "programmé" && auj && x[0] <= nowHM) ? "sorti" : x[1], pris:false}));
+  const prevus = (hier ? (STATUT.plan0 || {})[c.k] : !dem && STATUT.plan[c.k]) || c.norm, out = [];
+  for (const p of prevus) {
+    const r = reels.find(x => !x.pris && Math.abs(hh(x.h) - hh(p)) <= 1);
+    if (r) { r.pris = true; out.push({h:r.h, e:r.e}); } else out.push({h:p, e:"attente"});
+  }
+  for (const r of reels) if (!r.pris) out.push({h:r.h, e:r.e});
+  return out.sort((a,b) => a.h < b.h ? -1 : 1);
+}
+function render(mode){
+  const dem = mode === "dem", hier = mode === "hier", auj = mode === "auj" || dem || hier;
+  document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.m === mode)));
+  document.getElementById("titre-frise").textContent = hier ? `Hier (${STATUT.date0 || ""}) : ce qui est sorti` : dem ? `Demain (${STATUT.date2 || ""}) : ce qui est déjà programmé, mis à jour à ${STATUT.maj}` : auj ? `Aujourd'hui (${STATUT.date}), mis à jour à ${STATUT.maj}` : "Programme normal, heure par heure";
+  let html = '<div></div><div class="track head">';
+  for (let h = START; h <= END; h += 2) html += `<span class="tlab" style="left:${(h-START)/(END-START)*100}%">${String(h%24).padStart(2,"0")}h</span>`;
+  html += "</div>";
+  // Ligne « Récolte » (Moha, 01/12) : quand Claude récolte votes + commentaires et lance la fabrication, et pour quelles chaînes
+  const REC = [["12:00","Récolte 12h → Shorts de 13h : I Never Knew That, Ten Thousand Slices, Strange Rule Towns, 30K Humans vs Gorillas, Island Of One"],
+               ["18:00","Récolte 18h → Shorts de 20h : toutes les chaînes sauf le clipping"],
+               ["20:00","Vérification 20h : chaque Short est-il bien en ligne ?"]];
+  let tr = `<div class="track" style="height:40px">${ticks()}`;
+  for (const [h, txt] of REC) tr += `<span class="dot" style="left:${pos(h)}%;background:#38bdf8;color:#0b0d12" title="${txt}">🌾 ${h.slice(0,2)}h</span>`;
+  html += `<div class="name" style="color:#38bdf8">Récolte (Claude)</div>${tr}</div>`;
+  for (const c of CH) {
+    let t = `<div class="track" style="height:40px">${ticks()}`, etat = "";
+    if (auj) {
+      const j = jour(c, dem, hier), nS = j.filter(x => x.e === "sorti").length, nP = j.filter(x => x.e === "programmé").length;
+      for (const x of j) {
+        const lab = x.h.slice(0,2) + "h" + (x.h.slice(3) === "00" ? "" : x.h.slice(3));
+        t += x.e === "attente"
+          ? `<span class="dot extra${libre(c, x.h) ? " libre" : ""}" style="left:${pos(x.h)}%;color:${COL.attente}" title="${x.h} · ${hier ? "pas sorti" : "pas encore prêt"}">${lab}</span>`
+          : `<span class="dot${libre(c, x.h) ? " libre" : ""}" style="left:${pos(x.h)}%;background:${COL[x.e]}" title="${x.h} · ${x.e}">${lab}</span>`;
+      }
+      const col = nS === j.length ? COL.sorti : (nS + nP === j.length ? COL["programmé"] : COL.attente);
+      etat = dem ? `<span class="lim" style="color:${nP === j.length ? COL["programmé"] : COL.attente};border-color:${nP === j.length ? COL["programmé"] : COL.attente}">${nP}/${j.length} prêts</span>` : `<span class="lim" style="color:${col};border-color:${col}">${nS}/${j.length}</span>`;
+    } else {
+      for (const h of c.norm) t += `<span class="dot${libre(c, h) ? " libre" : ""}" style="left:${pos(h)}%;background:${COL.plan}">${h.slice(0,2)}h</span>`;
+    }
+    html += `<div class="name"><span class="ico" title="${ICO(c)[1]}">${ICO(c)[0]}</span><span class="nm">${CH.indexOf(c) + 1} · ${c.n}</span>${c.lim ? `<span class="lim">${c.lim}</span>` : ""}${etat}</div>${t}</div>`;
+  }
+  grid.innerHTML = html;
+  const n = new Date(); const ph = n.getHours() + n.getMinutes()/60; const h2 = ph < START ? ph + 24 : ph;
+  if (!hier && h2 >= START && h2 <= END) grid.querySelectorAll(".track:not(.head)").forEach(tr => tr.insertAdjacentHTML("beforeend", `<span class="now" style="left:${(h2-START)/(END-START)*100}%"></span>`));
+  document.getElementById("lg-auj").hidden = !auj; document.getElementById("lg-norm").hidden = auj;
+  try { localStorage.setItem("horaires-mode2", mode); } catch (e) {}
+}
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => render(b.dataset.m)));
+let m0 = "auj"; try { m0 = localStorage.getItem("horaires-mode2") || "auj"; } catch (e) {}
+render(["normal","dem","hier"].includes(m0) ? m0 : "auj");
+setInterval(() => render(document.querySelector('.seg button[aria-selected="true"]')?.dataset.m || "auj"), 60000); // se met à jour chaque minute
+</script>
+
+</body></html>
