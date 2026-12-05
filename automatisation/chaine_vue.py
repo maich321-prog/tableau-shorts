@@ -23,11 +23,15 @@ def data_json(data, look):
         pub = [v for v in vids if v["privacy"] == "public"]
         top = max(pub, key=score)["id"] if pub and max(score(v) for v in pub) > 0 else None
         last = pub[-1]["id"] if pub else None
+        # « Jour N » seulement si chaque Short a son propre jour (Malik, Jace, Kai, Tiny Spoon City) ; sinon (Gorilles,
+        # Island Of One : 2 Shorts par jour, certains sans « Day ») on numérote les épisodes, sans mélange (Moha, 05/12).
+        jours = [v["day"] for v in vids]
+        par_jour = bool(jours) and None not in jours and len(set(jours)) == len(jours)
         out[d["key"]] = {
             "name": d["name"], "handle": d["handle"], "c": look[d["key"]]["c"], "c2": look[d["key"]]["c2"],
             "subs": d["subs"], "views": d["views"],
             "top": top, "last": last,
-            "eps": [{"id": v["id"], "t": v["title"], "day": v["day"], "p": v["privacy"],
+            "eps": [{"id": v["id"], "t": v["title"], "day": v["day"] if par_jour else None, "p": v["privacy"],
                      "date": v["publishAt"] if v["privacy"] != "public" and v["publishAt"] else v["published"], "sched": bool(v["privacy"] != "public" and v["publishAt"]),
                      "v": v["views"], "l": v["likes"], "c": v["comments"],
                      "r": round(v["ret"]["pct"]) if v.get("ret") else None} for v in vids],

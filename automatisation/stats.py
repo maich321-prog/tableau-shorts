@@ -106,11 +106,17 @@ def collect(key, ch, ours):
     yt = get_service(key)
     c = yt.channels().list(part="statistics,snippet", id=ch["id"]).execute()["items"][0]
     st = c["statistics"]
-    items = yt.playlistItems().list(part="contentDetails", playlistId="UU" + ch["id"][2:], maxResults=50).execute().get("items", [])
-    ids = [i["contentDetails"]["videoId"] for i in items]
+    # TOUTES les vidéos (pas seulement les 50 dernières : le clipping en publie 5/jour, Moha 05/12)
+    ids, page = [], None
+    while len(ids) < 1000:
+        r = yt.playlistItems().list(part="contentDetails", playlistId="UU" + ch["id"][2:], maxResults=50, pageToken=page).execute()
+        ids += [i["contentDetails"]["videoId"] for i in r.get("items", [])]
+        page = r.get("nextPageToken")
+        if not page:
+            break
     vids = []
-    if ids:
-        for v in yt.videos().list(part="snippet,statistics,status", id=",".join(ids)).execute().get("items", []):
+    for i in range(0, len(ids), 50):
+        for v in yt.videos().list(part="snippet,statistics,status", id=",".join(ids[i:i + 50])).execute().get("items", []):
             s, sn, stt = v.get("statistics", {}), v["snippet"], v["status"]
             m = re.search(r"Day\s+(\d+)", sn["title"], re.I)
             vids.append({
@@ -291,8 +297,14 @@ def compteur(d, lk):
     k = d["key"]
     if k == "gorilles":
         s = dernier_score("gorilles")
-        if s and s.get("force") is not None:
-            return f'Force humaine · Jour {s.get("jour", "?")}', f'{s["force"]:,} / {s.get("objectif", 30000):,}'.replace(",", " ")
+        if s and s.get("force") is not None:  # « jour » du fichier = n° d'épisode (les titres disent « Day N » : 2 Shorts/jour)
+            quand = ""
+            try:
+                quand = f' · {local(s["calcule_le"]):%d/%m %Hh%M}'
+            except Exception:
+                pass
+            return (f'Force humaine (épisode {s.get("jour", "?")}{quand})',
+                    f'{s["force"]:,} / {s.get("objectif", 30000):,}'.replace(",", " "))
     if k == "ile":
         return "Habitants (1 + abonnés)", f'{d["subs"] + 1:,}'.replace(",", " ")
     lab = lk.get("count", "Vidéos en ligne")
