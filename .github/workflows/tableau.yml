@@ -1,7 +1,11 @@
 name: Tableau de bord
 
 on:
-  workflow_dispatch:  # lancé par horloge.yml à chaque h00 / h30
+  workflow_dispatch:  # lancé par horloge.yml à chaque h00 (1 fois par heure)
+    inputs:
+      stats:
+        description: "oui = relire YouTube ; non = seulement remettre la page (envoi du PC, 0 quota)"
+        default: "oui"
 
 permissions:
   contents: write
@@ -11,7 +15,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false  # une mise à jour de page n'annule pas celle de l'heure
 
 jobs:
   build:
@@ -71,8 +75,8 @@ jobs:
           # l'ancien tableau de bord n'est plus que dans l'onglet : interface/tableau.html (Moha, 05/12)
           mkdir -p site/interface
           # quota YouTube épuisé → on garde le dernier tableau en ligne au lieu de laisser le site sans mise à jour
-          if ! python automatisation/stats.py --out site/interface/tableau.html; then
-            echo "stats.py en échec : reprise du dernier tableau en ligne"
+          if [ "${{ inputs.stats }}" = "non" ] || ! python automatisation/stats.py --out site/interface/tableau.html; then
+            echo "stats.py sauté ou en échec : reprise du dernier tableau en ligne"
             for u in https://maich321-prog.github.io/tableau-shorts/interface/tableau.html https://maich321-prog.github.io/tableau-shorts/; do
               curl -sfL "$u" -o site/interface/tableau.html && grep -q 'id="ch-data"' site/interface/tableau.html && break
             done
