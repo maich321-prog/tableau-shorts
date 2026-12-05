@@ -67,9 +67,12 @@ jobs:
 
       - name: Fabriquer la page
         run: |
-          mkdir -p site
-          python automatisation/stats.py --out site/index.html
-          cp automatisation/icones/* site/
+          # racine = page fusionnée « tableau de bord et programme » (en-ligne/, envoyée par le PC) ;
+          # l'ancien tableau de bord n'est plus que dans l'onglet : interface/tableau.html (Moha, 05/12)
+          mkdir -p site/interface
+          python automatisation/stats.py --out site/interface/tableau.html
+          cp automatisation/icones/* site/interface/
+          cp en-ligne/* site/
 
       - name: Garder l'historique (graphiques d'evolution)
         run: |
