@@ -52,7 +52,7 @@ def pending_column(key, ch):
   <div class="prog"><div class="ph"><span>Chaîne YouTube</span><b>à créer puis autoriser</b></div></div>
 </section>"""
 NO_VOTE = {"villes", "explications", "clipping", "gorilles", "ile", "slices", "boucle", "doer", "cuillere", "sport", "tech", "discipline", "ecran", "createurs"}
-ARRETEES = {"sport", "tech", "ecran"}  # Moha 07/12 : production arrêtée, chaînes gardées sur YouTube
+ARRETEES = {"sport", "tech", "ecran"}  # Moha 07/12 : chaînes arrêtées, retirées du tableau ET des totaux (historique.json garde les chiffres bruts)
 BXL = ZoneInfo("Europe/Brussels")
 e = html.escape
 
@@ -173,6 +173,8 @@ def lisser_vues(hist, data=()):
     for h in hist:
         ch = {}
         for k, v in h["ch"].items():
+            if k in ARRETEES:
+                continue
             haut[k] = max(haut.get(k, 0), v.get("views", 0))
             ch[k] = {**v, "views": haut[k]}
         res.append({**h, "ch": ch})
@@ -458,8 +460,9 @@ def main():
     ours = {c["id"] for c in cfg["channels"].values()}
     from common import token_path
     # une chaîne pas encore autorisée (pas de jeton) est simplement ignorée
-    data = [collect(k, ch, ours) for k, ch in cfg["channels"].items() if token_path(k).exists()]
-    PENDING[:] = [(k, ch) for k, ch in cfg["channels"].items() if not token_path(k).exists()]
+    actives = {k: ch for k, ch in cfg["channels"].items() if k not in ARRETEES}
+    data = [collect(k, ch, ours) for k, ch in actives.items() if token_path(k).exists()]
+    PENDING[:] = [(k, ch) for k, ch in actives.items() if not token_path(k).exists()]
     # chaîne la plus populaire d'abord : vues, puis abonnés, puis likes
     hist = lisser_vues(update_history(data), data)
     data.sort(key=lambda d: (d["views"], d["subs"], d["likes"]), reverse=True)
