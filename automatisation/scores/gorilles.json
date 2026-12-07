@@ -1,21 +1,16 @@
 {
- "jour": 14,
- "abonnes": 1190,
- "likes_total": 1353,
+ "jour": 15,
+ "abonnes": 1340,
+ "likes_total": 1507,
  "partages_total": 11,
  "partages_jusquau": "2026-12-07",
- "humains": 1203,
- "humains_abonnes": 1190,
- "humains_likes": 13,
- "superheros": 405,
+ "humains": 1355,
+ "humains_abonnes": 1340,
+ "humains_likes": 15,
+ "superheros": 406,
  "superheros_partages": 1,
  "nouveaux_superheros": [
-  "mikaylachannelapor",
-  "numnumber123",
-  "Asadbek-q6k4i",
-  "councilleadermembe",
-  "FeAmorManalo",
-  "elizageneblazo139"
+  "ManibadarErdenetse"
  ],
  "tous_les_superheros": [
   "AnimationzTimi",
@@ -421,15 +416,16 @@
   "Asadbek-q6k4i",
   "councilleadermembe",
   "FeAmorManalo",
-  "elizageneblazo139"
+  "elizageneblazo139",
+  "ManibadarErdenetse"
  ],
  "en_attente_d_humains": [],
  "a_verifier": [],
- "force": 2823,
+ "force": 2979,
  "objectif": 30000,
  "gorilles": 1000,
- "pourcentage": 9.41,
- "rope_offset": -0.9059,
+ "pourcentage": 9.93,
+ "rope_offset": -0.9007,
  "victoire": false,
  "roi": {
   "date": "2026-12-29",
@@ -437,5 +433,5 @@
   "jours_de_retard": 1,
   "jours_restants": 22
  },
- "calcule_le": "2026-12-07T11:17:51+00:00"
+ "calcule_le": "2026-12-07T17:12:32+00:00"
 }
