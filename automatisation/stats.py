@@ -52,6 +52,7 @@ def pending_column(key, ch):
   <div class="prog"><div class="ph"><span>Chaîne YouTube</span><b>à créer puis autoriser</b></div></div>
 </section>"""
 NO_VOTE = {"villes", "explications", "clipping", "gorilles", "ile", "slices", "boucle", "doer", "cuillere", "sport", "tech", "discipline", "ecran", "createurs"}
+ARRETEES = {"sport", "tech", "ecran"}  # Moha 07/12 : production arrêtée, chaînes gardées sur YouTube
 BXL = ZoneInfo("Europe/Brussels")
 e = html.escape
 
@@ -325,7 +326,7 @@ def column(d):
     return f"""<section class="col" style="--c:{lk['c']};--c2:{lk['c2']}">
   <header>
     <img src="{src}" alt="" data-logo="{d['key']}">
-    <div><h2><button class="shn" type="button" data-ch="{d['key']}">{e(d['name'])}</button></h2><a href="https://youtube.com/{e(d['handle'])}" target="_blank">{e(d['handle'])}</a></div>
+    <div><h2><button class="shn" type="button" data-ch="{d['key']}">{e(d['name'])}</button></h2><a href="https://youtube.com/{e(d['handle'])}" target="_blank">{e(d['handle'])}</a>{'<span style="display:inline-block;margin-left:6px;padding:0 7px;border-radius:99px;border:1px solid #ef4444;color:#ef4444;font-size:11px;font-weight:700">Arrêtée</span>' if d['key'] in ARRETEES else ''}</div>
   </header>
   <div class="big"><span>Abonnés</span><b>{n(d['subs'])}</b></div>
   <div class="tiles">
