@@ -141,8 +141,8 @@ function draw(){
       const r = svg.getBoundingClientRect(), cx = (ev.touches ? ev.touches[0].clientX : ev.clientX);
       const xs = (cx - r.left) / r.width * c.W;
       const t = c.S + (xs - c.L) / (c.W - c.L - c.Rm) * (c.E - c.S);
-      // Survol par tranches de 30 min (Moha, 01/12) : 18h30, 19h… ; « + » = gagné pendant la demi-heure d'avant
-      const P = c.pts, M = 18e5, t0 = P[0][0], t1 = P[P.length-1][0];
+      // Survol heure par heure (Moha, 07/12 ; le tableau se refait 1 fois par heure) : 18h, 19h… ; « + » = gagné pendant l'heure d'avant
+      const P = c.pts, M = 36e5, t0 = P[0][0], t1 = P[P.length-1][0];
       const at = T => { if (T <= t0) return P[0][1]; if (T >= t1) return P[P.length-1][1];
         for (let j = 1; j < P.length; j++) if (P[j][0] >= T) { const [xa,ya] = P[j-1], [xb,yb] = P[j]; return xb === xa ? yb : ya + (yb-ya) * (T-xa) / (xb-xa); } return P[P.length-1][1]; };
       let T = Math.round(t / M) * M;
