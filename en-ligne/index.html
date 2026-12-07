@@ -94,6 +94,10 @@ html{overflow-x:clip}
     <button type="button" role="tab" id="o-tableau" aria-controls="v-tableau" aria-selected="true">Tableau de bord</button>
     <button type="button" role="tab" id="o-programme" aria-controls="v-programme" aria-selected="false">Programme</button>
   </div>
+<style>.legal{display:flex;align-items:center;gap:10px;font:600 12px var(--body);color:var(--mut);white-space:nowrap}
+.legal a{color:var(--mut);text-decoration:underline;text-underline-offset:2px}.legal a:hover{color:var(--ink)}
+@media (max-width:600px){.legal{width:100%;justify-content:center}}</style>
+  <div class="legal"><svg width="22" height="16" viewBox="0 0 28 20" aria-label="YouTube"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>Uses YouTube API Services · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a></div>
 </div></header>
 <div id="v-tableau" class="vue" role="tabpanel" aria-labelledby="o-tableau">
 <!--TABLEAU-->
