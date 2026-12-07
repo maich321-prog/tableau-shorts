@@ -1,29 +1,21 @@
 {
- "jour": 13,
- "abonnes": 1080,
- "likes_total": 1225,
+ "jour": 14,
+ "abonnes": 1190,
+ "likes_total": 1353,
  "partages_total": 11,
- "partages_jusquau": "2026-12-06",
- "humains": 1092,
- "humains_abonnes": 1080,
- "humains_likes": 12,
- "superheros": 399,
+ "partages_jusquau": "2026-12-07",
+ "humains": 1203,
+ "humains_abonnes": 1190,
+ "humains_likes": 13,
+ "superheros": 405,
  "superheros_partages": 1,
  "nouveaux_superheros": [
-  "aqueelahsherod8348",
-  "AidenAlleyne",
-  "AminAmin-gf1dj",
-  "Godontop-s3v",
-  "Thegoatzombsroyale",
-  "Actionjackson126-v",
-  "Cheeseidk-o5s",
-  "Jay-u1l1r",
-  "DominicZednik",
-  "ChrisselKeihtDoron",
-  "NJRGOAT4XPE",
-  "RbrothersWilliams",
-  "JamesArnold-y9g",
-  "AceJovenBiona-v4y"
+  "mikaylachannelapor",
+  "numnumber123",
+  "Asadbek-q6k4i",
+  "councilleadermembe",
+  "FeAmorManalo",
+  "elizageneblazo139"
  ],
  "tous_les_superheros": [
   "AnimationzTimi",
@@ -423,21 +415,27 @@
   "NJRGOAT4XPE",
   "RbrothersWilliams",
   "JamesArnold-y9g",
-  "AceJovenBiona-v4y"
+  "AceJovenBiona-v4y",
+  "mikaylachannelapor",
+  "numnumber123",
+  "Asadbek-q6k4i",
+  "councilleadermembe",
+  "FeAmorManalo",
+  "elizageneblazo139"
  ],
  "en_attente_d_humains": [],
  "a_verifier": [],
- "force": 2688,
+ "force": 2823,
  "objectif": 30000,
  "gorilles": 1000,
- "pourcentage": 8.96,
- "rope_offset": -0.9104,
+ "pourcentage": 9.41,
+ "rope_offset": -0.9059,
  "victoire": false,
  "roi": {
   "date": "2026-12-29",
   "date_de_base": "2026-12-28",
   "jours_de_retard": 1,
-  "jours_restants": 23
+  "jours_restants": 22
  },
- "calcule_le": "2026-12-06T11:12:29+00:00"
+ "calcule_le": "2026-12-07T11:17:51+00:00"
 }
