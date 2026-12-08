@@ -1,16 +1,24 @@
 {
- "jour": 15,
- "abonnes": 1340,
- "likes_total": 1507,
- "partages_total": 11,
- "partages_jusquau": "2026-12-07",
- "humains": 1355,
- "humains_abonnes": 1340,
- "humains_likes": 15,
- "superheros": 406,
+ "jour": 16,
+ "abonnes": 1680,
+ "likes_total": 1791,
+ "partages_total": 14,
+ "partages_jusquau": "2026-12-08",
+ "humains": 1697,
+ "humains_abonnes": 1680,
+ "humains_likes": 17,
+ "superheros": 415,
  "superheros_partages": 1,
  "nouveaux_superheros": [
-  "ManibadarErdenetse"
+  "lengmongkul5508",
+  "jimmydelrosario167",
+  "jillkeel2234",
+  "Logan-h9i1e",
+  "OrlandoAguilar-z9f",
+  "Briar-Rose-i1d",
+  "ceejayaldeano4332",
+  "erickfojas8381",
+  "LiemDouangpanya"
  ],
  "tous_les_superheros": [
   "AnimationzTimi",
@@ -417,21 +425,30 @@
   "councilleadermembe",
   "FeAmorManalo",
   "elizageneblazo139",
-  "ManibadarErdenetse"
+  "ManibadarErdenetse",
+  "lengmongkul5508",
+  "jimmydelrosario167",
+  "jillkeel2234",
+  "Logan-h9i1e",
+  "OrlandoAguilar-z9f",
+  "Briar-Rose-i1d",
+  "ceejayaldeano4332",
+  "erickfojas8381",
+  "LiemDouangpanya"
  ],
  "en_attente_d_humains": [],
  "a_verifier": [],
- "force": 2979,
+ "force": 3357,
  "objectif": 30000,
  "gorilles": 1000,
- "pourcentage": 9.93,
- "rope_offset": -0.9007,
+ "pourcentage": 11.19,
+ "rope_offset": -0.8881,
  "victoire": false,
  "roi": {
   "date": "2026-12-29",
   "date_de_base": "2026-12-28",
   "jours_de_retard": 1,
-  "jours_restants": 22
+  "jours_restants": 21
  },
- "calcule_le": "2026-12-07T17:12:32+00:00"
+ "calcule_le": "2026-12-08T11:12:15+00:00"
 }
