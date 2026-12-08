@@ -93,6 +93,7 @@ html{overflow-x:clip}
   <div role="tablist" aria-label="Vue">
     <button type="button" role="tab" id="o-tableau" aria-controls="v-tableau" aria-selected="true">Tableau de bord</button>
     <button type="button" role="tab" id="o-programme" aria-controls="v-programme" aria-selected="false">Programme</button>
+    <button type="button" role="tab" id="o-top7" aria-controls="v-top7" aria-selected="false">TOP 7</button>
   </div>
 <style>.legal{display:flex;align-items:center;gap:10px;font:600 12px var(--body);color:var(--mut);white-space:nowrap}
 .legal a{color:var(--mut);text-decoration:underline;text-underline-offset:2px}.legal a:hover{color:var(--ink)}
@@ -114,6 +115,11 @@ charger();
 const prochaine=()=>{const n=new Date(),t=new Date(n);t.setMinutes(5,0,0);if(t<=n)t.setHours(t.getHours()+1);setTimeout(()=>{charger();prochaine()},t-n)};prochaine();}</script>
 <script>{const hh=()=>{const h=document.querySelector('.onglets');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')};hh();addEventListener('resize',hh)}</script>
 <!--FIN TABLEAU-->
+</div>
+<div id="v-top7" class="vue" role="tabpanel" aria-labelledby="o-top7" hidden>
+<!-- Opération TOP 7 (Moha, 08/12) : page faite par automatisation/top7.py (classement calculé par le QG seul). -->
+<iframe class="cadre7" title="Opération TOP 7" style="display:block;width:100%;height:calc(100vh - var(--hh,58px));height:calc(100dvh - var(--hh,58px));border:0;background:#0b0d12"></iframe>
+<script>{const f=document.querySelector(".cadre7"),v="?v="+Math.floor(Date.now()/36e5);f.dataset.src=(location.protocol==="file:"?"interface/top7.html":"top7.html")+v;}</script>
 </div>
 <div id="v-programme" class="vue" role="tabpanel" aria-labelledby="o-programme" hidden>
 <div class="wrap">
@@ -152,25 +158,28 @@ const prochaine=()=>{const n=new Date(),t=new Date(n);t.setMinutes(5,0,0);if(t<=
 <script>
 // Onglets (Moha, 05/12) : Tableau de bord à l'ouverture ; #programme dans le lien ouvre le Programme. Rien n'est rechargé.
 {
-  const O = {tableau: document.getElementById("o-tableau"), programme: document.getElementById("o-programme")};
-  const V = {tableau: document.getElementById("v-tableau"), programme: document.getElementById("v-programme")};
+  const O = {tableau: document.getElementById("o-tableau"), programme: document.getElementById("o-programme"), top7: document.getElementById("o-top7")};
+  const V = {tableau: document.getElementById("v-tableau"), programme: document.getElementById("v-programme"), top7: document.getElementById("v-top7")};
   function montre(n, haut){
     for (const k in O) { const on = k === n; O[k].setAttribute("aria-selected", String(on)); O[k].tabIndex = on ? 0 : -1; V[k].hidden = !on; }
+    if (n === "top7") { const f = V.top7.querySelector("iframe"); if (!f.src) f.src = f.dataset.src; }
     if (haut) window.scrollTo({top: 0});
   }
   const lien = h => { try { history.replaceState(null, "", location.href.split("#")[0] + h); } catch (e) {} }; // lien partageable, sans recharger
-  O.tableau.addEventListener("click", () => { montre("tableau", true); if (location.hash === "#programme") lien(""); });
+  O.tableau.addEventListener("click", () => { montre("tableau", true); if (location.hash) lien(""); });
+  O.top7.addEventListener("click", () => { montre("top7", true); lien("#top7"); });
   O.programme.addEventListener("click", () => { montre("programme", true); lien("#programme"); });
   document.querySelector(".onglets [role=tablist]").addEventListener("keydown", e => {
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-    const n = O.tableau.getAttribute("aria-selected") === "true" ? "programme" : "tableau"; O[n].click(); O[n].focus();
+    const ks = Object.keys(O), i = ks.findIndex(k => O[k].getAttribute("aria-selected") === "true");
+    const n = ks[(i + (e.key === "ArrowRight" ? 1 : ks.length - 1)) % ks.length]; O[n].click(); O[n].focus();
   });
-  const route = () => montre(location.hash === "#programme" ? "programme" : "tableau", false);
+  const route = () => montre(location.hash === "#programme" ? "programme" : location.hash === "#top7" ? "top7" : "tableau", false);
   window.addEventListener("hashchange", route); route();
 }
 </script>
 <script>
-/*STATUT*/const STATUT = {"date": "08/12", "maj": "22:39", "ch": {"malik": [["20:00", "sorti"]], "jace": [["20:00", "sorti"]], "kai": [["20:00", "sorti"]], "villes": [["13:00", "sorti"], ["20:00", "sorti"]], "explications": [["13:00", "sorti"], ["20:00", "sorti"]], "gorilles": [["13:00", "sorti"], ["20:00", "sorti"]], "clipping": [["13:00", "sorti"], ["19:00", "sorti"], ["20:00", "sorti"]], "ile": [["13:00", "sorti"], ["20:00", "sorti"]], "slices": [["13:00", "sorti"], ["20:00", "sorti"]], "sport": [], "tech": [], "discipline": [], "ecran": [], "createurs": [["13:33", "sorti"], ["19:00", "sorti"], ["20:00", "sorti"]], "boucle": [["13:00", "sorti"], ["20:00", "sorti"]], "doer": [["13:00", "sorti"], ["20:00", "sorti"]], "cuillere": [["20:00", "sorti"]], "rangs": []}, "plan": {}, "date2": "09/12", "ch2": {"malik": [], "jace": [], "kai": [], "villes": [], "explications": [], "gorilles": [], "clipping": [], "ile": [], "slices": [], "sport": [], "tech": [], "discipline": [], "ecran": [], "createurs": [], "boucle": [], "doer": [], "cuillere": [], "rangs": [["20:00", "programmé"]]}, "date0": "07/12", "ch0": {"malik": [["20:00", "sorti"]], "jace": [["20:22", "sorti"]], "kai": [["20:00", "sorti"]], "villes": [["13:00", "sorti"], ["20:00", "sorti"]], "explications": [["13:00", "sorti"], ["20:00", "sorti"]], "gorilles": [["13:00", "sorti"], ["20:00", "sorti"]], "clipping": [["13:00", "sorti"], ["15:00", "sorti"], ["17:00", "sorti"], ["19:00", "sorti"], ["20:00", "sorti"]], "ile": [["13:00", "sorti"], ["20:00", "sorti"]], "slices": [["13:00", "sorti"], ["20:00", "sorti"]], "sport": [["13:00", "sorti"]], "tech": [["13:00", "sorti"]], "discipline": [], "ecran": [["13:00", "sorti"]], "createurs": [["19:00", "sorti"], ["20:00", "sorti"]], "boucle": [["13:00", "sorti"], ["20:00", "sorti"]], "doer": [["13:00", "sorti"], ["20:00", "sorti"]], "cuillere": [["20:00", "sorti"]], "rangs": []}, "plan0": {}};/*FIN STATUT*/
+/*STATUT*/const STATUT = {"date": "08/12", "maj": "23:33", "ch": {"malik": [["20:00", "sorti"]], "jace": [["20:00", "sorti"]], "kai": [["20:00", "sorti"]], "villes": [["13:00", "sorti"], ["20:00", "sorti"]], "explications": [["13:00", "sorti"], ["20:00", "sorti"]], "gorilles": [["13:00", "sorti"], ["20:00", "sorti"]], "clipping": [["13:00", "sorti"], ["19:00", "sorti"], ["20:00", "sorti"]], "ile": [["13:00", "sorti"], ["20:00", "sorti"]], "slices": [["13:00", "sorti"], ["20:00", "sorti"]], "sport": [], "tech": [], "discipline": [], "ecran": [], "createurs": [["13:33", "sorti"], ["19:00", "sorti"], ["20:00", "sorti"]], "boucle": [["13:00", "sorti"], ["20:00", "sorti"]], "doer": [["13:00", "sorti"], ["20:00", "sorti"]], "cuillere": [["20:00", "sorti"]], "rangs": []}, "plan": {}, "date2": "09/12", "ch2": {"malik": [], "jace": [], "kai": [], "villes": [], "explications": [], "gorilles": [], "clipping": [], "ile": [], "slices": [], "sport": [], "tech": [], "discipline": [], "ecran": [], "createurs": [], "boucle": [], "doer": [], "cuillere": [], "rangs": [["20:00", "programmé"]]}, "date0": "07/12", "ch0": {"malik": [["20:00", "sorti"]], "jace": [["20:22", "sorti"]], "kai": [["20:00", "sorti"]], "villes": [["13:00", "sorti"], ["20:00", "sorti"]], "explications": [["13:00", "sorti"], ["20:00", "sorti"]], "gorilles": [["13:00", "sorti"], ["20:00", "sorti"]], "clipping": [["13:00", "sorti"], ["15:00", "sorti"], ["17:00", "sorti"], ["19:00", "sorti"], ["20:00", "sorti"]], "ile": [["13:00", "sorti"], ["20:00", "sorti"]], "slices": [["13:00", "sorti"], ["20:00", "sorti"]], "sport": [["13:00", "sorti"]], "tech": [["13:00", "sorti"]], "discipline": [], "ecran": [["13:00", "sorti"]], "createurs": [["19:00", "sorti"], ["20:00", "sorti"]], "boucle": [["13:00", "sorti"], ["20:00", "sorti"]], "doer": [["13:00", "sorti"], ["20:00", "sorti"]], "cuillere": [["20:00", "sorti"]], "rangs": []}, "plan0": {}};/*FIN STATUT*/
 // k = clé de la chaîne (config.json). Numéro affiché = place dans cette liste = numéro de la discussion (Moha, 04/12) : ne pas changer l'ordre sans renommer les discussions. Ordre (Moha, 02/12) : sans contour bleu, puis mixtes, puis contour bleu.
 const N5 = ["13:00","15:00","17:00","19:00","20:00"];
 const N3 = ["13:00","19:00","20:00"]; // clipping : 3 clips/jour depuis le 08/12 (Moha, 07/12)
