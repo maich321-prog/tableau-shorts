@@ -32,6 +32,7 @@ LOOK = {
     "boucle": {"c": "#7C4DFF", "c2": "#2e1065", "logo": "chaines/endless-drop/logo.png", "days": 0, "count": "Vidéos en ligne"},
     "doer": {"c": "#FF6B35", "c2": "#7c2d12", "logo": "chaines/overthinker-vs-doer/logo.png", "days": 0, "count": "Vidéos en ligne"},
     "cuillere": {"c": "#C1773A", "c2": "#451a03", "logo": "chaines/tiny-spoon-city/logo.png", "days": 0, "count": "Jours"},
+    "rangs": {"c": "#C9A227", "c2": "#3f3a1c", "logo": "chaines/ten-ranks/logo.png", "days": 0, "count": "Vidéos en ligne"},
     "clipping": {"c": "#ef4444", "c2": "#111827", "logo": "chaines/straight-talk-cuts/logo.png", "days": 0, "count": "Clips en ligne"},
     "sport": {"c": "#22c55e", "c2": "#14532d", "logo": "chaines/game-time-cuts/logo.png", "days": 0, "count": "Clips en ligne"},
     "tech": {"c": "#06b6d4", "c2": "#164e63", "logo": "chaines/app-lab-clips/logo.png", "days": 0, "count": "Clips en ligne"},
@@ -51,7 +52,7 @@ def pending_column(key, ch):
   <div class="big"><span>Statut</span><b style="font-size:20px">🚧 Bientôt</b></div>
   <div class="prog"><div class="ph"><span>Chaîne YouTube</span><b>à créer puis autoriser</b></div></div>
 </section>"""
-NO_VOTE = {"villes", "explications", "clipping", "gorilles", "ile", "slices", "boucle", "doer", "cuillere", "sport", "tech", "discipline", "ecran", "createurs"}
+NO_VOTE = {"villes", "explications", "clipping", "gorilles", "ile", "slices", "boucle", "doer", "rangs", "cuillere", "sport", "tech", "discipline", "ecran", "createurs"}
 ARRETEES = {"sport", "tech", "ecran"}  # Moha 07/12 : chaînes arrêtées, retirées du tableau ET des totaux (historique.json garde les chiffres bruts)
 BXL = ZoneInfo("Europe/Brussels")
 e = html.escape

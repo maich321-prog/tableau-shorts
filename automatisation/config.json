@@ -101,6 +101,12 @@
       "handle": "@TinySpoonCityTV",
       "id": "UCzZG-0gbcZuZssx_72z1kvw",
       "folder": "videos/cuillere"
+    },
+    "rangs": {
+      "name": "Ten Ranks",
+      "handle": "@TenRanksTV",
+      "id": "UCkgMqdqc6DmF2OJ03W5blhA",
+      "folder": "videos/rangs"
     }
   },
   "upload_defaults": {
