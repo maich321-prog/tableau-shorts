@@ -172,6 +172,19 @@ document.querySelectorAll(".rg button").forEach(b => b.addEventListener("click",
 }));
 if (perSel) perList.querySelectorAll(".pit").forEach(x => x.addEventListener("click", () => { perOff = +x.dataset.n; perSel.classList.remove("open"); cur = "per"; try { localStorage.setItem("evo-range2", cur); localStorage.setItem("evo-per", perOff); } catch(e) {} draw(); }));
 try { const o = +localStorage.getItem("evo-per"); if (o >= 1 && o <= 7) perOff = o; } catch(e) {}
+// Record (Moha, 10/12) : la journée (13h → 13h le lendemain) où les chaînes ont gagné le plus de vues
+(function(){
+  const box = document.getElementById("evo-rec"); if (!box || H.length < 2) return;
+  const at = T => { for (let j = 1; j < H.length; j++) if (H[j][0] >= T) { const a = H[j-1], b = H[j]; return b[0] === a[0] ? b[1] : a[1] + (b[1]-a[1]) * (T-a[0]) / (b[0]-a[0]); } return H[H.length-1][1]; };
+  let best = null;
+  for (let n = 1; n < 400; n++) { const S = LP - n*864e5; if (S < H[0][0]) break; const g = at(S + 864e5) - at(S); if (!best || g > best.g) best = {n, S, g}; }
+  if (!best || best.g <= 0) return;
+  const JR = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"], d = new Date(best.S);
+  box.innerHTML = `🏆 <span>Meilleur jour : <strong>${JR[d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth()+1)}</strong></span><b>+${fmt(best.g)} vues</b>` + (best.n <= 7 ? `<small>voir ›</small>` : "");
+  box.title = "Vues gagnées (toutes les chaînes) du " + pad(d.getDate())+"/"+pad(d.getMonth()+1) + " 13h au lendemain 13h";
+  box.style.display = "";
+  if (best.n <= 7) { box.classList.add("go"); box.addEventListener("click", () => { perOff = best.n; cur = "per"; try { localStorage.setItem("evo-range2", cur); localStorage.setItem("evo-per", perOff); } catch(e) {} draw(); }); }
+})();
 draw();
 })();
 </script>

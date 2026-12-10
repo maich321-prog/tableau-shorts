@@ -428,6 +428,7 @@ h3{{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:var(--mut)}
 .ch-h em{{font-style:normal;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px}} .ch-h .up{{background:#16a34a33;color:#4ade80}} .ch-h .down{{background:#ef444433;color:#f87171}}
 .chart svg{{width:100%;height:200px;display:block;overflow:visible}} .chart svg .tk{{font-size:11px;fill:#8a93a8}}
 .rg{{display:flex;gap:6px;flex-wrap:wrap}} .rg button{{background:#0f1320;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}} .rg button.on{{background:#fff;color:#0b0d12;border-color:#fff}} .pmenu{{position:relative}} .pbtn{{background:#0f1320;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;user-select:none;white-space:nowrap}} .pbtn:hover{{border-color:#ffffff59}} .pbtn.on{{background:#fff;color:#0b0d12;border-color:#fff}} .plist{{display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:30;min-width:180px;background:#141821;border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 14px 34px #000a}} .pmenu.open .plist{{display:block}} .pit{{padding:8px 12px;border-radius:9px;font:600 13px Inter,system-ui,sans-serif;color:var(--txt);cursor:pointer;white-space:nowrap}} .pit:hover{{background:#ffffff14}} .pit.sel{{background:#fff;color:#0b0d12}}
+.rec{{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#f59e0b26,#0f1320);border:1px solid #f59e0b66;border-radius:12px;padding:8px 14px;font-size:13px;color:var(--txt)}} .rec b{{font-size:18px;color:#fbbf24}} .rec small{{color:var(--mut);font-size:12px}} .rec.go{{cursor:pointer}} .rec.go:hover{{border-color:#fbbf24}}
 .ch-x{{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:4px}}
 @media(max-width:760px){{.charts{{grid-template-columns:1fr}}}}
 {chaine_vue.CSS}
@@ -447,7 +448,7 @@ h3{{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:var(--mut)}
 </div>
 <div class="evo"><div class="evo-h"><div><h2>Évolution · total des {len(data)} chaînes</h2><div class="leg" id="evo-sub"></div></div>
 <div class="rg">{''.join(f'<button data-r="{r}">{ {"normal": "Normal", "pub": "Depuis 13h"}.get(r, r)}</button>' for r in ("pub",))}<div id="evo-hier" class="pbtn" role="button" tabindex="0">Hier</div><div id="evo-per" class="pmenu"><div class="pbtn" role="button" tabindex="0"></div><div class="plist"></div></div>{''.join(f'<button data-r="{r}">{r}</button>' for r in ("12h", "1j", "7j", "15j", "30j"))}</div></div>
-<div style="font-size:11px;color:var(--mut);margin:-4px 0 10px;text-align:right">période = de 13h à 13h le lendemain</div>
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:-4px 0 10px"><div id="evo-rec" class="rec" style="display:none"></div><div style="font-size:11px;color:var(--mut);margin-left:auto">période = de 13h à 13h le lendemain</div></div>
 <div class="charts" id="charts"></div></div>
 <script type="application/json" id="hist-data">{hist_json(hist)}</script><script type="application/json" id="last-pub">{last_pub_ms(data)}</script>{EVO_JS}
 <div class="cols">{''.join(column(d) for d in data)}{''.join(pending_column(k, ch) for k, ch in PENDING)}</div>
