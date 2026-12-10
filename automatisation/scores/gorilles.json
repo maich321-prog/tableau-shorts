@@ -1,26 +1,22 @@
 {
- "jour": 20,
- "abonnes": 2030,
- "likes_total": 2235,
+ "jour": 21,
+ "abonnes": 2310,
+ "likes_total": 2464,
  "partages_total": 16,
  "partages_jusquau": "2026-12-10",
- "humains": 2052,
- "humains_abonnes": 2030,
- "humains_likes": 22,
- "superheros": 452,
+ "humains": 2334,
+ "humains_abonnes": 2310,
+ "humains_likes": 24,
+ "superheros": 459,
  "superheros_partages": 1,
  "nouveaux_superheros": [
-  "ENDERIXGAMER",
-  "TheWeirdPerson_7",
-  "matthewidkk",
-  "SixtySeven-r2w",
-  "AronLacaba-o5q",
-  "jinkymarzan-larson",
-  "GageMansfield-e9t",
-  "MosesPitts-h1j4w",
-  "LeeEzekielMagtalas",
-  "MerajAzman123",
-  "AllenjaysonSacular"
+  "BradyBreen-h9z",
+  "LazerBoi112",
+  "Spike-1290",
+  "Williamjunior-f9t",
+  "indirarathore4276",
+  "motolaoni8424",
+  "WINDYBEEROBLOX"
  ],
  "tous_les_superheros": [
   "AnimationzTimi",
@@ -473,15 +469,22 @@
   "MosesPitts-h1j4w",
   "LeeEzekielMagtalas",
   "MerajAzman123",
-  "AllenjaysonSacular"
+  "AllenjaysonSacular",
+  "BradyBreen-h9z",
+  "LazerBoi112",
+  "Spike-1290",
+  "Williamjunior-f9t",
+  "indirarathore4276",
+  "motolaoni8424",
+  "WINDYBEEROBLOX"
  ],
  "en_attente_d_humains": [],
  "a_verifier": [],
- "force": 3860,
+ "force": 4170,
  "objectif": 30000,
  "gorilles": 1000,
- "pourcentage": 12.87,
- "rope_offset": -0.8713,
+ "pourcentage": 13.9,
+ "rope_offset": -0.861,
  "victoire": false,
  "roi": {
   "date": "2026-12-30",
@@ -489,5 +492,5 @@
   "jours_de_retard": 2,
   "jours_restants": 20
  },
- "calcule_le": "2026-12-10T11:13:12+00:00"
+ "calcule_le": "2026-12-10T17:12:09+00:00"
 }
