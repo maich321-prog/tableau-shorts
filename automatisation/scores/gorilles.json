@@ -1,23 +1,18 @@
 {
- "jour": 22,
- "abonnes": 2430,
- "likes_total": 2604,
+ "jour": 23,
+ "abonnes": 2450,
+ "likes_total": 2666,
  "partages_total": 17,
  "partages_jusquau": "2026-12-11",
- "humains": 2456,
- "humains_abonnes": 2430,
+ "humains": 2476,
+ "humains_abonnes": 2450,
  "humains_likes": 26,
- "superheros": 467,
+ "superheros": 470,
  "superheros_partages": 1,
  "nouveaux_superheros": [
-  "МахинаМаджидова-н2",
-  "leahgabryluk",
-  "pollosperezroblero",
-  "Gilbertthe3rd-c9l",
-  "OuchieVr",
-  "Bear-e7f-i9x",
-  "UZAIRBLOX-v5i",
-  "ProudOfMe-818"
+  "ViktorBelec",
+  "StamakisKazalis",
+  "KeosaKaine-n3e"
  ],
  "tous_les_superheros": [
   "AnimationzTimi",
@@ -485,15 +480,18 @@
   "OuchieVr",
   "Bear-e7f-i9x",
   "UZAIRBLOX-v5i",
-  "ProudOfMe-818"
+  "ProudOfMe-818",
+  "ViktorBelec",
+  "StamakisKazalis",
+  "KeosaKaine-n3e"
  ],
  "en_attente_d_humains": [],
  "a_verifier": [],
- "force": 4324,
+ "force": 4356,
  "objectif": 30000,
  "gorilles": 1000,
- "pourcentage": 14.41,
- "rope_offset": -0.8559,
+ "pourcentage": 14.52,
+ "rope_offset": -0.8548,
  "victoire": false,
  "roi": {
   "date": "2026-12-30",
@@ -501,5 +499,5 @@
   "jours_de_retard": 2,
   "jours_restants": 19
  },
- "calcule_le": "2026-12-11T11:13:12+00:00"
+ "calcule_le": "2026-12-11T17:12:59+00:00"
 }
