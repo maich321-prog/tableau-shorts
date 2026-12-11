@@ -1,22 +1,23 @@
 {
- "jour": 21,
- "abonnes": 2310,
- "likes_total": 2464,
- "partages_total": 16,
- "partages_jusquau": "2026-12-10",
- "humains": 2334,
- "humains_abonnes": 2310,
- "humains_likes": 24,
- "superheros": 459,
+ "jour": 22,
+ "abonnes": 2430,
+ "likes_total": 2604,
+ "partages_total": 17,
+ "partages_jusquau": "2026-12-11",
+ "humains": 2456,
+ "humains_abonnes": 2430,
+ "humains_likes": 26,
+ "superheros": 467,
  "superheros_partages": 1,
  "nouveaux_superheros": [
-  "BradyBreen-h9z",
-  "LazerBoi112",
-  "Spike-1290",
-  "Williamjunior-f9t",
-  "indirarathore4276",
-  "motolaoni8424",
-  "WINDYBEEROBLOX"
+  "МахинаМаджидова-н2",
+  "leahgabryluk",
+  "pollosperezroblero",
+  "Gilbertthe3rd-c9l",
+  "OuchieVr",
+  "Bear-e7f-i9x",
+  "UZAIRBLOX-v5i",
+  "ProudOfMe-818"
  ],
  "tous_les_superheros": [
   "AnimationzTimi",
@@ -476,21 +477,29 @@
   "Williamjunior-f9t",
   "indirarathore4276",
   "motolaoni8424",
-  "WINDYBEEROBLOX"
+  "WINDYBEEROBLOX",
+  "МахинаМаджидова-н2",
+  "leahgabryluk",
+  "pollosperezroblero",
+  "Gilbertthe3rd-c9l",
+  "OuchieVr",
+  "Bear-e7f-i9x",
+  "UZAIRBLOX-v5i",
+  "ProudOfMe-818"
  ],
  "en_attente_d_humains": [],
  "a_verifier": [],
- "force": 4170,
+ "force": 4324,
  "objectif": 30000,
  "gorilles": 1000,
- "pourcentage": 13.9,
- "rope_offset": -0.861,
+ "pourcentage": 14.41,
+ "rope_offset": -0.8559,
  "victoire": false,
  "roi": {
   "date": "2026-12-30",
   "date_de_base": "2026-12-28",
   "jours_de_retard": 2,
-  "jours_restants": 20
+  "jours_restants": 19
  },
- "calcule_le": "2026-12-10T17:12:09+00:00"
+ "calcule_le": "2026-12-11T11:13:12+00:00"
 }
