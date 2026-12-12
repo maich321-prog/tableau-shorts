@@ -203,7 +203,7 @@ const CH = [
 // Type (Moha, 02/12, même règle que production_regles.json) : libre = fabricable n'importe quand (PRODUIT) ; mixte = 13h dès la veille au soir ; sinon = attend la récolte
 const libre = (c, h) => c.t === "libre" || (c.t === "mixte" && hh(h) < 15);
 const ICO = c => c.t === "libre" ? ["⚡", "Fabricable n'importe quand (PRODUIT)"] : c.t === "mixte" ? ["⚡🌾", "13h : dès la récolte de 18h la veille · 20h : attend la récolte de 18h"] : ["🌾", "Attend la récolte (12h pour le 13h, 18h pour le 20h)"];
-document.getElementById("nb-ch").textContent = CH.filter(c => !c.off).length; // off = chaîne arrêtée (Moha 07/12), cachée mais garde sa place (numéros des discussions)
+document.getElementById("nb-ch").textContent = CH.filter(c => !c.off).length; // off = chaîne arrêtée (Moha 07/12), cachée ; numéro affiché = place parmi les chaînes actives = numéro de la discussion (Moha 12/12)
 // // nombre de chaînes (Moha, 02/12)
 // Couleurs = état du Short (Moha, 01/12) : vert = sorti, orange = programmé, gris = prévu mais pas encore prêt
 const COL = {sorti:"#4ade80", "programmé":"#fbbf24", attente:"#6b7280", plan:"#cbd5e1"};
@@ -257,7 +257,7 @@ function render(mode){
     } else {
       for (const h of c.norm) t += `<span class="dot${libre(c, h) ? " libre" : ""}" style="left:${pos(h)}%;background:${COL.plan}">${h.slice(0,2)}h</span>`;
     }
-    html += `<div class="name"><span class="ico" title="${ICO(c)[1]}">${ICO(c)[0]}</span><span class="nm">${CH.indexOf(c) + 1} · ${c.n}</span>${c.lim ? `<span class="lim">${c.lim}</span>` : ""}${etat}</div>${t}</div>`;
+    html += `<div class="name"><span class="ico" title="${ICO(c)[1]}">${ICO(c)[0]}</span><span class="nm">${CH.filter(x => !x.off).indexOf(c) + 1} · ${c.n}</span>${c.lim ? `<span class="lim">${c.lim}</span>` : ""}${etat}</div>${t}</div>`;
   }
   grid.innerHTML = html;
   const n = new Date(); const ph = n.getHours() + n.getMinutes()/60; const h2 = ph < START ? ph + 24 : ph;
