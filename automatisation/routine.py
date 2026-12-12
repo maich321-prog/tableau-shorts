@@ -46,7 +46,11 @@ def main():
     lines = [f"# Routine du {today}", ""]
 
     from common import token_path
+    from common import chaines_arretees
+    arretees = chaines_arretees()  # Moha 12/12 (quota) : chaînes arrêtées sautées
     for key, ch in cfg["channels"].items():
+        if key in arretees:
+            continue
         if not token_path(key).exists():
             lines.append(f"- **{ch['name']}** : pas encore autorisée (python auth.py {key}).")
             continue

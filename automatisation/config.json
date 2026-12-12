@@ -52,7 +52,8 @@
       "name": "Ten Thousand Slices",
       "handle": "@TenThousandSlices",
       "id": "UCDOznYF40GmGc5HtuJGaocw",
-      "folder": "videos/slices"
+      "folder": "videos/slices",
+      "synthetique": true
     },
     "sport": {
       "name": "Bucket Golf Cuts",
@@ -88,7 +89,8 @@
       "name": "Endless Drop",
       "handle": "@EndlessDropTV",
       "id": "UC1b7dGSohfpADFXXxfW_adQ",
-      "folder": "videos/boucle"
+      "folder": "videos/boucle",
+      "synthetique": true
     },
     "doer": {
       "name": "Overthinker vs Doer",
@@ -100,7 +102,8 @@
       "name": "Tiny Spoon City",
       "handle": "@TinySpoonCityTV",
       "id": "UCzZG-0gbcZuZssx_72z1kvw",
-      "folder": "videos/cuillere"
+      "folder": "videos/cuillere",
+      "synthetique": true
     },
     "rangs": {
       "name": "Ten Ranks",

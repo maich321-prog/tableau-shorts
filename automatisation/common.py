@@ -17,6 +17,15 @@ SCOPES = [
 ]
 
 
+def chaines_arretees():
+    """Clés des chaînes arrêtées par Moha (07/12, 12/12) : plus aucune lecture YouTube (quota).
+    Fichier absent (copie GitHub) → aucune."""
+    try:
+        return set(json.loads((HERE / "production_regles.json").read_text(encoding="utf-8")).get("chaines_arretees", {}))
+    except Exception:
+        return set()
+
+
 def load_config():
     return json.loads((HERE / "config.json").read_text(encoding="utf-8"))
 
