@@ -1,18 +1,20 @@
 {
- "jour": 23,
- "abonnes": 2450,
- "likes_total": 2666,
+ "jour": 24,
+ "abonnes": 2570,
+ "likes_total": 2803,
  "partages_total": 17,
- "partages_jusquau": "2026-12-11",
- "humains": 2476,
- "humains_abonnes": 2450,
- "humains_likes": 26,
- "superheros": 470,
+ "partages_jusquau": "2026-12-12",
+ "humains": 2598,
+ "humains_abonnes": 2570,
+ "humains_likes": 28,
+ "superheros": 475,
  "superheros_partages": 1,
  "nouveaux_superheros": [
-  "ViktorBelec",
-  "StamakisKazalis",
-  "KeosaKaine-n3e"
+  "CapyBara-z9h3l",
+  "OudayAlsudny",
+  "funtobeagamers",
+  "FordSerain-y6b",
+  "NurHasmi-t2n"
  ],
  "tous_les_superheros": [
   "AnimationzTimi",
@@ -483,21 +485,26 @@
   "ProudOfMe-818",
   "ViktorBelec",
   "StamakisKazalis",
-  "KeosaKaine-n3e"
+  "KeosaKaine-n3e",
+  "CapyBara-z9h3l",
+  "OudayAlsudny",
+  "funtobeagamers",
+  "FordSerain-y6b",
+  "NurHasmi-t2n"
  ],
  "en_attente_d_humains": [],
  "a_verifier": [],
- "force": 4356,
+ "force": 4498,
  "objectif": 30000,
  "gorilles": 1000,
- "pourcentage": 14.52,
- "rope_offset": -0.8548,
+ "pourcentage": 14.99,
+ "rope_offset": -0.8501,
  "victoire": false,
  "roi": {
   "date": "2026-12-30",
   "date_de_base": "2026-12-28",
   "jours_de_retard": 2,
-  "jours_restants": 19
+  "jours_restants": 18
  },
- "calcule_le": "2026-12-11T17:12:59+00:00"
+ "calcule_le": "2026-12-12T11:12:25+00:00"
 }
