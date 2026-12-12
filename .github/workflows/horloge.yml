@@ -34,10 +34,6 @@ jobs:
             sleep $(( next - now ))
             echo "$(TZ=Europe/Brussels date '+%d/%m %Hh%M') : tableau"
             gh workflow run tableau.yml || true
-            hm=$(TZ=Europe/Brussels date +%H%M)
-            case "$hm" in NEVER)
-              echo "reponses"; gh workflow run reponses.yml || true ;;
-            esac
           done
           echo "Relance de l'horloge"
           gh workflow run horloge.yml
