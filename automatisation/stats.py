@@ -53,7 +53,7 @@ def pending_column(key, ch):
   <div class="prog"><div class="ph"><span>Chaîne YouTube</span><b>à créer puis autoriser</b></div></div>
 </section>"""
 NO_VOTE = {"villes", "explications", "clipping", "gorilles", "ile", "slices", "boucle", "doer", "rangs", "cuillere", "sport", "tech", "discipline", "ecran", "createurs"}
-ARRETEES = {"sport", "tech", "ecran"}  # Moha 07/12 : chaînes arrêtées, retirées du tableau ET des totaux (historique.json garde les chiffres bruts)
+ARRETEES = {"sport", "tech", "ecran", "clipping", "doer", "jace", "createurs"}  # Moha 07/12 + 12/12 : chaînes arrêtées, retirées du tableau ET des totaux (historique.json garde les chiffres bruts)
 BXL = ZoneInfo("Europe/Brussels")
 e = html.escape
 
