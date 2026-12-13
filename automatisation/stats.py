@@ -274,8 +274,13 @@ def monet(d, color):
     v90 = sum(v["views"] for v in d["videos"]
               if (today - dt.datetime.fromisoformat((v["publishAt"] or v["published"]).replace("Z", "+00:00"))).days < 90
               and v["privacy"] == "public")
+    # Où en est la chaîne dans sa fenêtre de 90 jours (Moha, 13/12 : « 10/90 j ») : jour 1 = 1er Short public
+    pubs = [dt.datetime.fromisoformat((v["publishAt"] or v["published"]).replace("Z", "+00:00"))
+            for v in d["videos"] if v["privacy"] == "public"]
+    j90 = min(90, (today - min(pubs)).days + 1) if pubs else 0
+    lab_v = f'Vues Shorts (90 j) · <b style="font-size:inherit;color:var(--txt)">{j90}/90 j</b>'
     rows = []
-    for lab, val, goal_ in (("Abonnés", d["subs"], 1000), ("Vues Shorts (90 j)", v90, goal_v)):
+    for lab, val, goal_ in (("Abonnés", d["subs"], 1000), (lab_v, v90, goal_v)):
         pct = min(100, 100 * val / goal_)
         ok = " ✅" if val >= goal_ else ""
         rows.append(f'<div class="mo"><div class="ph"><span>{lab}</span><b>{n(val)} <small>/ {n(goal_)}{ok}</small></b></div>'
