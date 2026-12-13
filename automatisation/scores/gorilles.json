@@ -1,17 +1,23 @@
 {
- "jour": 25,
- "abonnes": 2600,
- "likes_total": 2859,
- "partages_total": 17,
- "partages_jusquau": "2026-12-12",
- "humains": 2628,
- "humains_abonnes": 2600,
- "humains_likes": 28,
- "superheros": 477,
+ "jour": 26,
+ "abonnes": 2680,
+ "likes_total": 3023,
+ "partages_total": 19,
+ "partages_jusquau": "2026-12-13",
+ "humains": 2710,
+ "humains_abonnes": 2680,
+ "humains_likes": 30,
+ "superheros": 485,
  "superheros_partages": 1,
  "nouveaux_superheros": [
-  "zoteii",
-  "MAXIBOYPLAYSBASEBA"
+  "maryamjaved1722",
+  "Garden77-q3y",
+  "ODINFORCELOKI",
+  "RosaSerrano-vq7vc",
+  "serenaviix",
+  "GreatelStuart",
+  "jamfamily2165",
+  "DarwinFajardo-b6r"
  ],
  "tous_les_superheros": [
   "AnimationzTimi",
@@ -489,21 +495,29 @@
   "FordSerain-y6b",
   "NurHasmi-t2n",
   "zoteii",
-  "MAXIBOYPLAYSBASEBA"
+  "MAXIBOYPLAYSBASEBA",
+  "maryamjaved1722",
+  "Garden77-q3y",
+  "ODINFORCELOKI",
+  "RosaSerrano-vq7vc",
+  "serenaviix",
+  "GreatelStuart",
+  "jamfamily2165",
+  "DarwinFajardo-b6r"
  ],
  "en_attente_d_humains": [],
  "a_verifier": [],
- "force": 4536,
+ "force": 4650,
  "objectif": 30000,
  "gorilles": 1000,
- "pourcentage": 15.12,
- "rope_offset": -0.8488,
+ "pourcentage": 15.5,
+ "rope_offset": -0.845,
  "victoire": false,
  "roi": {
   "date": "2026-12-30",
   "date_de_base": "2026-12-28",
   "jours_de_retard": 2,
-  "jours_restants": 18
+  "jours_restants": 17
  },
- "calcule_le": "2026-12-12T17:12:19+00:00"
+ "calcule_le": "2026-12-13T11:12:20+00:00"
 }
