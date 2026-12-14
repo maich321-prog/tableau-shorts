@@ -1,21 +1,21 @@
 {
- "jour": 27,
- "abonnes": 2710,
- "likes_total": 3095,
+ "jour": 28,
+ "abonnes": 2820,
+ "likes_total": 3218,
  "partages_total": 19,
- "partages_jusquau": "2026-12-13",
- "humains": 2740,
- "humains_abonnes": 2710,
- "humains_likes": 30,
- "superheros": 491,
+ "partages_jusquau": "2026-12-14",
+ "humains": 2852,
+ "humains_abonnes": 2820,
+ "humains_likes": 32,
+ "superheros": 497,
  "superheros_partages": 1,
  "nouveaux_superheros": [
-  "Star_Gazer-c8e",
-  "elegyp2625",
-  "Олег-е6г4ф",
-  "secret-cream_baba",
-  "daviddelaney17",
-  "Bennettwilliams_1"
+  "JassiBassi-c7k",
+  "HarryKluck",
+  "AlyssaFernandez-o5",
+  "DerekDaOne-z5o",
+  "Ryb-n4n9",
+  "XebastianCastillo"
  ],
  "tous_les_superheros": [
   "AnimationzTimi",
@@ -507,21 +507,27 @@
   "Олег-е6г4ф",
   "secret-cream_baba",
   "daviddelaney17",
-  "Bennettwilliams_1"
+  "Bennettwilliams_1",
+  "JassiBassi-c7k",
+  "HarryKluck",
+  "AlyssaFernandez-o5",
+  "DerekDaOne-z5o",
+  "Ryb-n4n9",
+  "XebastianCastillo"
  ],
  "en_attente_d_humains": [],
  "a_verifier": [],
- "force": 4704,
+ "force": 4840,
  "objectif": 30000,
  "gorilles": 1000,
- "pourcentage": 15.68,
- "rope_offset": -0.8432,
+ "pourcentage": 16.13,
+ "rope_offset": -0.8387,
  "victoire": false,
  "roi": {
   "date": "2026-12-30",
   "date_de_base": "2026-12-28",
   "jours_de_retard": 2,
-  "jours_restants": 17
+  "jours_restants": 16
  },
- "calcule_le": "2026-12-13T17:12:21+00:00"
+ "calcule_le": "2026-12-14T11:12:43+00:00"
 }
