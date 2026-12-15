@@ -1,37 +1,19 @@
 {
- "jour": 30,
- "abonnes": 3560,
- "likes_total": 3895,
+ "jour": 31,
+ "abonnes": 3610,
+ "likes_total": 3958,
  "partages_total": 19,
  "partages_jusquau": "2026-12-15",
- "humains": 3617,
- "humains_abonnes": 3560,
- "humains_likes": 38,
+ "humains": 3668,
+ "humains_abonnes": 3610,
+ "humains_likes": 39,
  "humains_partages": 19,
- "superheros": 528,
+ "superheros": 531,
  "superheros_partages": 0,
  "nouveaux_superheros": [
-  "Abrakazam.",
-  "bossblaketv3754",
-  "Snips1234",
-  "suebrookes4107",
-  "Chance_is_cute",
-  "Landon_jacksonisth",
-  "Dodger-fan-2016",
-  "Its_Iceygt",
-  "MatthewTamayo-f7b",
-  "Lightningssss",
-  "ostdeutschland-j9o",
-  "Its_Rio_GillaVR",
-  "godaeron-k8g",
-  "Hamidaatayee",
-  "Localassetmanagmen",
-  "JaquelineYahot",
-  "K.Oplayzzzz",
-  "janraimonlugtu",
-  "flameburn002",
-  "Minecraftgamer-f8p",
-  "omadanetwork"
+  "the_mr_black_hole",
+  "Guko_Cult",
+  "turbosbmws"
  ],
  "tous_les_superheros": [
   "AnimationzTimi",
@@ -561,15 +543,18 @@
   "janraimonlugtu",
   "flameburn002",
   "Minecraftgamer-f8p",
-  "omadanetwork"
+  "omadanetwork",
+  "the_mr_black_hole",
+  "Guko_Cult",
+  "turbosbmws"
  ],
  "en_attente_d_humains": [],
  "a_verifier": [],
- "force": 5729,
+ "force": 5792,
  "objectif": 30000,
  "gorilles": 1000,
- "pourcentage": 19.1,
- "rope_offset": -0.809,
+ "pourcentage": 19.31,
+ "rope_offset": -0.8069,
  "victoire": false,
  "roi": {
   "date": "2026-12-31",
@@ -577,5 +562,5 @@
   "jours_de_retard": 3,
   "jours_restants": 16
  },
- "calcule_le": "2026-12-15T11:12:09+00:00"
+ "calcule_le": "2026-12-15T17:12:19+00:00"
 }
