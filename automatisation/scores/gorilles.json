@@ -1,19 +1,17 @@
 {
- "jour": 31,
+ "jour": 32,
  "abonnes": 3610,
- "likes_total": 3958,
- "partages_total": 19,
- "partages_jusquau": "2026-12-15",
- "humains": 3668,
+ "likes_total": 3971,
+ "partages_total": 20,
+ "partages_jusquau": "2026-12-16",
+ "humains": 3669,
  "humains_abonnes": 3610,
  "humains_likes": 39,
- "humains_partages": 19,
- "superheros": 531,
+ "humains_partages": 20,
+ "superheros": 532,
  "superheros_partages": 0,
  "nouveaux_superheros": [
-  "the_mr_black_hole",
-  "Guko_Cult",
-  "turbosbmws"
+  "PrinceBaugbog"
  ],
  "tous_les_superheros": [
   "AnimationzTimi",
@@ -546,21 +544,22 @@
   "omadanetwork",
   "the_mr_black_hole",
   "Guko_Cult",
-  "turbosbmws"
+  "turbosbmws",
+  "PrinceBaugbog"
  ],
  "en_attente_d_humains": [],
  "a_verifier": [],
- "force": 5792,
+ "force": 5797,
  "objectif": 30000,
  "gorilles": 1000,
- "pourcentage": 19.31,
- "rope_offset": -0.8069,
+ "pourcentage": 19.32,
+ "rope_offset": -0.8068,
  "victoire": false,
  "roi": {
   "date": "2026-12-31",
   "date_de_base": "2026-12-28",
   "jours_de_retard": 3,
-  "jours_restants": 16
+  "jours_restants": 15
  },
- "calcule_le": "2026-12-15T17:12:19+00:00"
+ "calcule_le": "2026-12-16T11:12:11+00:00"
 }
