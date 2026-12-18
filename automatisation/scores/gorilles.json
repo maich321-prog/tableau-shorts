@@ -1,17 +1,18 @@
 {
- "jour": 35,
+ "jour": 36,
  "abonnes": 3610,
- "likes_total": 3984,
- "partages_total": 21,
- "partages_jusquau": "2026-12-17",
- "humains": 3670,
+ "likes_total": 3990,
+ "partages_total": 27,
+ "partages_jusquau": "2026-12-18",
+ "humains": 3676,
  "humains_abonnes": 3610,
  "humains_likes": 39,
- "humains_partages": 21,
- "superheros": 535,
+ "humains_partages": 27,
+ "superheros": 537,
  "superheros_partages": 0,
  "nouveaux_superheros": [
-  "YOboymarlee"
+  "Weirdguy-w2m",
+  "Fluffyparrot292"
  ],
  "tous_les_superheros": [
   "AnimationzTimi",
@@ -548,21 +549,23 @@
   "PrinceBaugbog",
   "p.l.ramhluna9543",
   "Venster6",
-  "YOboymarlee"
+  "YOboymarlee",
+  "Weirdguy-w2m",
+  "Fluffyparrot292"
  ],
  "en_attente_d_humains": [],
  "a_verifier": [],
- "force": 5810,
+ "force": 5824,
  "objectif": 30000,
  "gorilles": 1000,
- "pourcentage": 19.37,
- "rope_offset": -0.8063,
+ "pourcentage": 19.41,
+ "rope_offset": -0.8059,
  "victoire": false,
  "roi": {
   "date": "2026-12-31",
   "date_de_base": "2026-12-28",
   "jours_de_retard": 3,
-  "jours_restants": 14
+  "jours_restants": 13
  },
- "calcule_le": "2026-12-17T17:12:07+00:00"
+ "calcule_le": "2026-12-18T11:12:14+00:00"
 }
